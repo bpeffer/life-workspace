@@ -1,8 +1,14 @@
 #!/bin/sh
-# Checks wiki page front matter against the site's content schema before a push: the same check that would
+# Checks agent files (.agents/tools/check-agent-files.sh), then wiki page front matter against the site's
+# content schema before a push: the same check that would
 # fail the site build (an invalid `status:`, say).
 # Enable once per clone: git config core.hooksPath .githooks
-site="$(git rev-parse --show-toplevel)/site"
+root="$(git rev-parse --show-toplevel)"
+if ! "$root/.agents/tools/check-agent-files.sh"; then
+	echo "pre-push: fix the agent files above and push again." >&2
+	exit 1
+fi
+site="$root/site"
 if [ ! -d "$site/node_modules" ]; then
 	echo "pre-push: wiki check skipped (run npm install in site/ to enable it)" >&2
 	exit 0

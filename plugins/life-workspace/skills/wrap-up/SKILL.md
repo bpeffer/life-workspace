@@ -23,7 +23,7 @@ Edit `projects/<slug>/memory.md` in place, reading the file first:
 - One dated line in `## Log` per meaningful change, with no figures. Keep about 10 lines at most and drop the oldest.
 - No credentials or tokens, and no raw transcripts.
 
-A new project gets `projects/<slug>/CLAUDE.md` and `memory.md` from `.agents/templates/`, a page in `wiki/projects/` (copy `wiki/projects/_project-template.md`) and a dashboard row.
+A new project gets `projects/<slug>/AGENTS.md`, `CLAUDE.md` and `memory.md` from `.agents/templates/`, a page in `wiki/projects/` (copy `wiki/projects/_project-template.md`) and a dashboard row.
 
 ## 4. The project index
 

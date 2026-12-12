@@ -53,7 +53,7 @@ Summarize in one screen: the repo location and GitHub name, the wiki sections an
 3. **Sections:** for each section, create `wiki/<folder>/index.md` with front matter (`title`, `description`, `lastUpdated`) and one or two lines on what lives there. Add the section to `sections` in `site/site.config.mjs` (in their order, with Projects, Reference & How-tos and Archive last) and to the Sections table in `wiki/index.md`.
 4. **Collections:** each one they picked is a folder inside its section with an `index.md` holding an empty table (title column first, then the fields from the interview). Link it from its section's index.
 5. **Site settings** in `site/site.config.mjs`: `title` (their notebook's name), `description`, `timeZone` (an IANA zone from their location), `chartScopes` (`['household', '<name>', '<partner>']` for a household, or `['<name>']`). Leave `url` until the site is published.
-6. **Orientation skill** (`.claude/skills/orientation/SKILL.md`): fill it, and keep it short. Its skills table starts empty; their own skills get rows as they add them.
+6. **Orientation skill** (`.claude/skills/orientation/SKILL.md`): fill it, and keep it a pointer to the repo. The skill list lives in `AGENTS.md` › Skills; their own skills get rows there as they add them.
 7. **Records and working files:** if they chose a cloud folder, offer to create the records folder with its sections and an empty working-files folder. Ask before creating anything outside the workspace.
 8. Check that no placeholders are left: `grep -rn "{{\|setup:" --include='*.md' --include='*.mjs' <workspace>` must print nothing (ignore `node_modules`).
 9. Build it:

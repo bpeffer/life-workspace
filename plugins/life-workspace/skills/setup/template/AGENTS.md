@@ -27,7 +27,8 @@ Repo layout:
 AGENTS.md  USER.md  CLAUDE.md  README.md
 .claude/skills/<name>/SKILL.md     skills for this workspace
 .agents/                           standards, templates, tools, project-index.md, backlog.md
-projects/<slug>/memory.md          per-project agent memory (and a CLAUDE.md that imports it)
+projects/<slug>/AGENTS.md          per-project rules, read by every agent (CLAUDE.md there only imports it and memory.md)
+projects/<slug>/memory.md          per-project agent memory
 wiki/                              {{NAME}}'s notebook, published as a private site
 site/                              the code that builds the site from wiki/
 ```
@@ -43,8 +44,10 @@ site/                              the code that builds the site from wiki/
 - **Tasks get only what matters.** Add a task only for something important {{NAME}} needs to do at some point, not each small follow-up a larger effort throws off; those stay on the effort's own wiki page. Before adding one, check it isn't already done. When a task's step is done, tick it (`- [x]`, with the date) and move it to Done; if one looks overtaken, ask rather than leaving it open. Never delete tasks.
 - **The wiki is {{NAME}}'s notebook, not agent output.** It holds what they'd write or keep themselves: decisions, rules, plans, lists, references, and short summaries of where things stand, usually one page per topic. Generated material stays out: reports an agent refreshes, run outputs, agent procedures and agent data. If only agents use it, it lives in the working-files folder or this repo. A folder that a script writes on purpose (a generated section) says so in its front matter, and agents never hand-edit it.
 - **New scripts go in git.** Small scripts for a project live in this repo under `projects/<slug>/tools/` (shared tools in `.agents/tools/`). Apps and sites get their own repos.
+- **Keep git, package installs and builds out of cloud-synced folders** (Google Drive, iCloud, Dropbox, OneDrive): sync tools mangle `.git` and `node_modules`.
 - **Git: {{GIT_HABIT}}** Pull first, keep each commit small with a clear message, and never force-push or rewrite history. A rule change {{NAME}} didn't ask for is raised with them first; once they agree, commit it and say what changed.
 - **Write rules as positive guidance.** When you add or change a rule, skill or the style guide, describe the result you want in general terms. Keep one-off items out of it.
+- **Rules live where every agent reads them.** A rule for any agent goes in this file or in a project's `projects/<slug>/AGENTS.md`; a project's rules win inside that project. `CLAUDE.md` files hold only imports and notes that apply to Claude alone. The pre-push hook checks this (`.agents/tools/check-agent-files.sh`).
 - **Never commit secrets** (passwords, tokens, keys, `.env` contents, account or ID numbers) to this repo, the wiki, or any memory. The wiki never holds account, policy, member, license, passport or national ID numbers.
 <!-- setup:if finances -->
 - **Money.** {{NAME}} shares financial information with agents so they can help track and plan. Agents read and summarize; they never move money, trade, pay, or sign in to a financial account. Balances and figures can go on wiki pages; account numbers never do. Statements and tax records are records: they stay in {{RECORDS}}, linked from the page that summarizes them.
@@ -55,6 +58,16 @@ site/                              the code that builds the site from wiki/
 <!-- setup:if other-people -->
 - **Other people.** Pages may mention {{OTHER_PEOPLE}}. Keep only what {{NAME}} would be comfortable showing them, and never contact anyone on {{NAME}}'s behalf without asking.
 <!-- setup:end -->
+
+## Skills
+
+Skills are plain files in `.claude/skills/<name>/SKILL.md`. Claude Code loads them on its own; every other agent reads the matching `SKILL.md` before starting a task it covers, skipping steps that need tools it doesn't have and saying so. When you add a skill, add its row here (the pre-push hook checks).
+
+The upkeep skills (`wiki`, `filing`, `wrap-up`, `handoff`) come from the life-workspace plugin, which Claude Code loads. Other agents do that work by following this file and `wiki/_style.md`.
+
+| Skill | Use it for |
+|---|---|
+| `orientation` | The pointer to these rules for agents that load skills from claude.ai (Claude chat, Cowork) |
 
 ## Agents without a local checkout
 
@@ -104,7 +117,7 @@ The dashboard is `wiki/projects/index.md`: one row per active, deferred, review-
 
 ## Before substantial work
 
-Read `USER.md`, `.agents/project-index.md`, and the relevant `projects/<slug>/memory.md`, then the wiki pages that memory points to. Load only what the task needs. Check `.agents/backlog.md` for the project's open items and raise any marked Needs {{NAME}}.
+Read `USER.md`, `.agents/project-index.md`, and the relevant project's `projects/<slug>/AGENTS.md` (its rules) and `memory.md`, then the wiki pages that memory points to. Load only what the task needs. Check `.agents/backlog.md` for the project's open items and raise any marked Needs {{NAME}}.
 
 ## When work is done
 

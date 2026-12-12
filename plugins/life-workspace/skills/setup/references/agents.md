@@ -22,7 +22,7 @@ They can't open the local folder, so they reach the repo through GitHub:
 
 ## Other agents (Codex, Cursor, Gemini CLI and the like)
 
-Many read `AGENTS.md` at the repo root on their own. For any that don't, put a line in that tool's instructions file: "Read AGENTS.md and USER.md first; they're the rules for this repo." Their skills are plain files in `.claude/skills/<name>/SKILL.md`, and `AGENTS.md` already tells agents to read one when a task matches.
+Many read `AGENTS.md` at the repo root on their own. For any that don't, put a line in that tool's instructions file: "Read AGENTS.md and USER.md first; they're the rules for this repo." Project rules are in each `projects/<slug>/AGENTS.md`, which agents that read nested `AGENTS.md` files pick up when they work in that folder. Skills are plain files in `.claude/skills/<name>/SKILL.md`, listed in `AGENTS.md` › Skills, which tells agents to read one when a task matches. The plugin's upkeep skills load only in Claude Code; other agents follow `AGENTS.md` and `wiki/_style.md` for that work.
 
 ## Phones
 
