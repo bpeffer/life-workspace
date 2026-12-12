@@ -15,7 +15,7 @@ The site in `site/` turns `wiki/` into a static website (Astro with Starlight). 
 | Local only | Trying it out, or people who don't want an account | Free, no account | `references/local.md` |
 | Self-hosted | People with a home server or NAS | Their hardware | `references/self-hosted.md` |
 
-If they haven't chosen, recommend Cloudflare and say why in one line. Leave GitHub Pages out: on free plans the site is public. Netlify and Vercel can password-protect a site only on paid plans, so they're not worth suggesting either.
+If they haven't chosen, recommend Cloudflare and say why in one line. Leave GitHub Pages out: on free plans the site is public. Vercel protects a site's main address only on paid plans, and Netlify's password protection is a paid feature too (check their current pricing if someone asks), so neither is worth suggesting for this.
 
 ## Before any track
 
