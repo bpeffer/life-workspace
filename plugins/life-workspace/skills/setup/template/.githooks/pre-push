@@ -1,0 +1,16 @@
+#!/bin/sh
+# Checks wiki page front matter against the site's content schema before a push: the same check that would
+# fail the site build (an invalid `status:`, say).
+# Enable once per clone: git config core.hooksPath .githooks
+site="$(git rev-parse --show-toplevel)/site"
+if [ ! -d "$site/node_modules" ]; then
+	echo "pre-push: wiki check skipped (run npm install in site/ to enable it)" >&2
+	exit 0
+fi
+cd "$site" || exit 0
+if ! out=$(npm run --silent check 2>&1); then
+	echo "$out" | grep -E 'Error|status|Invalid|Location|wiki/' | grep -v 'Stack trace\|at ' >&2
+	echo "" >&2
+	echo "pre-push: wiki front matter doesn't match the site schema, so the site build would fail. Fix the page and push again." >&2
+	exit 1
+fi

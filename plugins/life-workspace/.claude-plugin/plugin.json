@@ -1,0 +1,12 @@
+{
+  "name": "life-workspace",
+  "version": "0.1.0",
+  "description": "Build and run a personal workspace your AI agents keep up: a notebook wiki, a rulebook every agent follows, and a private site for your phone.",
+  "author": {
+    "name": "bpeffer"
+  },
+  "homepage": "https://github.com/bpeffer/life-workspace",
+  "repository": "https://github.com/bpeffer/life-workspace",
+  "license": "MIT",
+  "keywords": ["personal-knowledge-base", "wiki", "notes", "agents", "second-brain", "starlight"]
+}

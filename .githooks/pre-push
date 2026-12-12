@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a push if scripts/scrub-check.py finds anything personal in the files, the history or the commits.
+# Enable once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/scrub-check.py"

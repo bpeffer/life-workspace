@@ -1,0 +1,167 @@
+/* Embeds produced by plugins/remark-wiki-embeds.mjs */
+.wiki-embed { margin: 1.5rem 0; }
+.wiki-embed figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.4rem; }
+.wiki-embed iframe { width: 100%; border: 1px solid var(--sl-color-hairline); border-radius: 0.5rem; background: #fff; }
+.wiki-pdf iframe { height: 75vh; }
+
+.wiki-csv-scroll { overflow-x: auto; border: 1px solid var(--sl-color-hairline); border-radius: 0.5rem; }
+.wiki-csv table { border-collapse: collapse; width: 100%; font-size: var(--sl-text-sm); }
+.wiki-csv th, .wiki-csv td { padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--sl-color-hairline); text-align: left; vertical-align: top; }
+.wiki-csv td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wiki-csv th { background: var(--sl-color-gray-6); position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; }
+.wiki-csv th[aria-sort='ascending']::after { content: ' ▲'; }
+.wiki-csv th[aria-sort='descending']::after { content: ' ▼'; }
+.wiki-csv tbody tr:last-child td { border-bottom: 0; }
+
+.wiki-include { border-left: 3px solid var(--sl-color-accent); padding-left: 1rem; margin: 1.5rem 0; }
+.wiki-include-source { font-size: var(--sl-text-sm); }
+.wiki-missing { color: var(--sl-color-red); }
+
+@media (max-width: 40rem) {
+	.wiki-csv th, .wiki-csv td { padding: 0.4rem 0.45rem; }
+}
+.wiki-csv td:first-child { white-space: nowrap; }
+
+/* Markdown tables: scroll on phones instead of squeezing */
+.sl-markdown-content table { display: block; overflow-x: auto; }
+
+/* Charts drawn by plugins/wiki-charts.mjs. Scope colors (--hl-s1 to --hl-s3, with shades -1 to -4) belong to the
+   scopes in site.config.mjs only, orange only for over, a muted palette for categories. Dark is Starlight's
+   default theme; light overrides it. */
+:root {
+	--hl-s1: #4c9aff; --hl-s2: #2ec4b6; --hl-s3: #a78bfa;
+	--hl-s1-1: #1f5fbf; --hl-s1-2: #4c9aff; --hl-s1-3: #8dbdff; --hl-s1-4: #c9dfff;
+	--hl-s2-1: #138a7f; --hl-s2-2: #2ec4b6; --hl-s2-3: #7fe0d6; --hl-s2-4: #c2f1ec;
+	--hl-s3-1: #7c5cdb; --hl-s3-2: #a78bfa; --hl-s3-3: #c9b6fc; --hl-s3-4: #e6ddfe;
+	--hl-over: #ff7a2e; --hl-over-text: #ff9d5c; --hl-good-text: #8dbdff;
+	--hl-mark: #f2f2f7; --hl-track: #3a3e4a; --hl-grid: #3a3e4a; --hl-shade: rgba(255, 255, 255, 0.05); --hl-pre: #6e7380;
+	--hl-cat-groceries: #8dbf3f; --hl-cat-dining: #f06aa6; --hl-cat-gas: #94a3b8; --hl-cat-pets: #c99a6e;
+	--hl-cat-home: #d9a43a; --hl-cat-subs: #d27bdb; --hl-cat-other: #8e8e93;
+	--hl-card: var(--sl-color-gray-6); --hl-muted: var(--sl-color-gray-2); --hl-text: var(--sl-color-white);
+}
+:root[data-theme='light'] {
+	--hl-s1: #0064d2; --hl-s2: #0f766e; --hl-s3: #7c3aed;
+	--hl-s1-1: #003f87; --hl-s1-2: #0064d2; --hl-s1-3: #4a86d6; --hl-s1-4: #a9c7ee;
+	--hl-s2-1: #0a4f49; --hl-s2-2: #0f766e; --hl-s2-3: #4fa9a1; --hl-s2-4: #a8d7d2;
+	--hl-s3-1: #5521b5; --hl-s3-2: #7c3aed; --hl-s3-3: #a77bf2; --hl-s3-4: #d6c2fa;
+	--hl-over: #e8590c; --hl-over-text: #c2410c; --hl-good-text: #0058b8;
+	--hl-mark: #1c1c1e; --hl-track: #e5e5ea; --hl-grid: #d8d8de; --hl-shade: #eaeaf0; --hl-pre: #aeaeb2;
+	--hl-cat-groceries: #4d7c0f; --hl-cat-dining: #be185d; --hl-cat-gas: #475569; --hl-cat-pets: #8b5e34;
+	--hl-cat-home: #a16207; --hl-cat-subs: #86198f; --hl-cat-other: #8e8e93;
+	--hl-card: #f2f2f7; --hl-muted: #6b6b70; --hl-text: #1c1c1e;
+}
+.hl-chart { margin: 1rem 0 1.5rem; color: var(--hl-text); }
+.hl-card { background: var(--hl-card); border-radius: 1.1rem; padding: 1rem; }
+.hl-num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hl-of, .hl-note, .hl-pct { color: var(--hl-muted); font-weight: 400; }
+.hl-over { color: var(--hl-over-text) !important; }
+.hl-good { color: var(--hl-good-text); }
+.hl-strong { color: var(--hl-text); }
+.hl-eyebrow { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.8rem; font-weight: 600; color: var(--hl-muted); line-height: 1.3; margin-bottom: 0.6rem; }
+.hl-eyebrow > span:first-child { display: flex; align-items: center; gap: 0.4rem; }
+.hl-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; flex: none; }
+.hl-swatch { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 0.2rem; margin-right: 0.45rem; flex: none; }
+.hl-bar { display: block; overflow: visible; }
+.hl-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+.hl-label { display: inline-flex; align-items: center; font-weight: 600; }
+.hl-small { font-size: 0.8rem; margin-top: 0.15rem; }
+.hl-state { font-weight: 600; color: var(--hl-muted); }
+.hl-bars ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+.hl-bars li { margin: 0; }
+.hl-big { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; }
+.hl-big .hl-num { font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+.hl-axis { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--hl-muted); margin-top: 0.2rem; }
+.hl-columns svg { display: block; overflow: visible; }
+.hl-gridlabel, .hl-collabel { font-size: 0.68rem; fill: var(--hl-muted); }
+.hl-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.75rem; color: var(--hl-muted); margin-top: 0.6rem; }
+.hl-legend > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.hl-key-tick { width: 1rem; border-top: 2.5px solid var(--hl-mark); }
+.hl-key-band { width: 1.4rem; height: 0.7rem; border-radius: 0.2rem; background: var(--hl-shade); outline: 1px solid var(--hl-grid); }
+.hl-key-partial { width: 0.7rem; height: 0.7rem; border-radius: 0.15rem; opacity: 0.55; }
+.hl-donut { container-type: inline-size; }
+.hl-donut-body { display: flex; align-items: center; gap: 1.25rem; }
+@container (max-width: 26rem) {
+	.hl-donut-body { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+	.hl-donut-body svg { align-self: center; }
+}
+.hl-donut-total { font-size: 15px; font-weight: 700; fill: var(--hl-text); font-variant-numeric: tabular-nums; }
+.hl-donut-sub { font-size: 9px; fill: var(--hl-muted); }
+.hl-donut-legend { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.85rem; }
+.hl-donut-legend li { display: flex; align-items: center; gap: 0.4rem; margin: 0; }
+.hl-donut-legend .hl-label { font-weight: 400; flex: 1; }
+.hl-donut-legend .hl-pct { width: 2.6rem; text-align: right; font-size: 0.78rem; }
+.hl-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.hl-tile { display: flex; flex-direction: column; gap: 0.2rem; }
+.hl-tile .hl-eyebrow { margin-bottom: 0.2rem; }
+.hl-tile.hl-wide { grid-column: 1 / -1; }
+.hl-tile-value { font-size: 1.6rem; font-weight: 700; line-height: 1.15; }
+.hl-tile.hl-muted .hl-tile-value { color: var(--hl-muted); }
+.hl-tile.hl-long .hl-tile-value { font-size: 1.2rem; }
+.hl-tile.hl-over .hl-tile-value { color: var(--hl-over-text); }
+.hl-tile-note { font-size: 0.8rem; color: var(--hl-muted); line-height: 1.35; }
+.hl-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Timeline (wiki-charts.mjs "timeline"): neutral on purpose. Gray for done, the text color for next, a ring for
+   upcoming, orange only for overdue. */
+.hl-timeline { --tl-date: 3.7rem; --tl-rail: 1.4rem; }
+.hl-tl { list-style: none; margin: 0; padding: 0; }
+.hl-tl li { margin: 0; position: relative; }
+.hl-tl li::before { content: ''; position: absolute; left: calc(var(--tl-date) + var(--tl-rail) / 2 - 1px); top: 0; bottom: 0; width: 2px; background: var(--hl-track); }
+.hl-tl > li:first-child::before { top: 0.6rem; }
+.hl-tl > li:last-child::before { bottom: auto; height: 0.6rem; }
+.hl-tl-item { display: grid; grid-template-columns: var(--tl-date) var(--tl-rail) 1fr; align-items: start; padding-bottom: 0.75rem; }
+.hl-tl-date { font-size: 0.8rem; font-weight: 600; color: var(--hl-muted); text-align: right; padding-right: 0.55rem; padding-top: 0.12rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hl-tl-dot { position: relative; z-index: 1; width: 0.75rem; height: 0.75rem; margin: 0.3rem auto 0; border-radius: 50%; box-sizing: border-box; background: var(--hl-card); border: 2px solid var(--hl-muted); }
+.hl-tl-body { padding-left: 0.35rem; min-width: 0; }
+.hl-tl-label { font-weight: 600; line-height: 1.35; }
+.hl-tl-note { font-size: 0.8rem; color: var(--hl-muted); line-height: 1.35; margin-top: 0.1rem; }
+.hl-tl-away { font-size: 0.72rem; font-weight: 600; color: var(--hl-muted); white-space: nowrap; margin-left: 0.25rem; }
+.is-done .hl-tl-dot { width: 0.6rem; height: 0.6rem; margin-top: 0.38rem; background: var(--hl-pre); border-color: var(--hl-pre); }
+.is-done .hl-tl-label { font-weight: 500; color: var(--hl-muted); }
+.is-next .hl-tl-dot { width: 0.9rem; height: 0.9rem; margin-top: 0.22rem; background: var(--hl-mark); border-color: var(--hl-mark); box-shadow: 0 0 0 4px var(--hl-card), 0 0 0 5.5px var(--hl-mark); }
+.is-next .hl-tl-away { color: var(--hl-text); }
+.is-overdue .hl-tl-dot { background: var(--hl-over); border-color: var(--hl-over); }
+.is-overdue .hl-tl-away { color: var(--hl-over-text); }
+.hl-tl-mark { display: grid; grid-template-columns: calc(var(--tl-date) + var(--tl-rail) / 2) 1fr; align-items: center; padding: 0 0 0.75rem; }
+.hl-tl-mark span { grid-column: 2; position: relative; z-index: 1; justify-self: start; margin-left: -0.6rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.hl-tl-today span { background: var(--hl-mark); color: var(--hl-card); }
+.hl-tl-year span { background: var(--hl-card); color: var(--hl-muted); outline: 1.5px solid var(--hl-track); }
+.hl-tl-earlier { margin-bottom: 0.2rem; }
+.hl-tl-earlier summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--hl-muted); padding: 0 0 0.6rem calc(var(--tl-date) + var(--tl-rail) + 0.35rem); }
+.hl-tl-earlier[open] summary { padding-bottom: 0.75rem; }
+.hl-tl-earlier .hl-tl > li:last-child::before { bottom: 0; height: auto; }
+
+/* Phone layout for wide text tables (public/wiki.js adds .wiki-stack): one card per row, column names as labels. */
+@media (max-width: 40rem) {
+	.sl-markdown-content table.wiki-stack, .wiki-stack thead, .wiki-stack tbody, .wiki-stack tr, .wiki-stack td { display: block; width: auto; }
+	.wiki-stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+	.wiki-stack tr { padding: 0.65rem 0.1rem; border-bottom: 1px solid var(--sl-color-hairline); }
+	.wiki-stack tbody tr:last-child { border-bottom: 0; }
+	.wiki-csv .wiki-stack tr { padding: 0.65rem 0.7rem; }
+	.wiki-stack td { border: 0 !important; padding: 0.05rem 0 !important; text-align: left !important; white-space: normal !important; background: none !important; }
+	.wiki-stack td:first-child { font-weight: 600; }
+	.wiki-stack td:not(:first-child)::before { content: attr(data-label); display: block; margin-top: 0.35rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+	.wiki-stack td:empty, .wiki-stack td:not(:first-child):is([data-label=""]) { display: none; }
+}
+
+/* Generated pages (front matter `generated`) */
+.wiki-generated { margin-top: 0.5rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+
+@media print {
+	.hl-card { background: none; border: 1px solid #ccc; }
+}
+
+/* Tasks: overdue due dates (set by wiki.js). */
+.wiki-overdue { color: var(--hl-over-text); }
+
+/* pairs: ours against a comparison, two thin bars per row */
+.hl-pairs .hl-bar { margin-top: 0.3rem; }
+.hl-pairs .hl-pair2 { margin-top: 0.2rem; }
+.hl-pairs .hl-note { font-size: 0.8rem; color: var(--hl-muted); margin-top: 0.2rem; }
+
+/* App buttons on the home page (wiki/index.md "Apps") */
+.wiki-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 0.75rem; margin: 1rem 0 2rem; }
+.sl-markdown-content .wiki-apps a { display: flex; flex-direction: column; gap: 0.2rem; margin: 0; padding: 0.85rem 1rem; min-height: 44px; border: 1px solid var(--sl-color-hairline); border-radius: 0.6rem; background: var(--sl-color-gray-6); color: var(--sl-color-white); text-decoration: none; }
+.sl-markdown-content .wiki-apps a:hover, .sl-markdown-content .wiki-apps a:focus-visible { border-color: var(--sl-color-accent); }
+.wiki-apps strong { font-size: var(--sl-text-base); }
+.wiki-apps span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }

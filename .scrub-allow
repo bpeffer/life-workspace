@@ -1,0 +1,10 @@
+# Known-safe matches for scripts/scrub-check.py: one regex per line, matched against the whole hit.
+# Commit identities: the maintainer's GitHub noreply address and the co-author trailer.
+\d+\+bpeffer@users\.noreply\.github\.com
+noreply@anthropic\.com
+# Example values used in the docs and templates.
+[\w.+-]+@example\.(com|org)
+12 Elm St
+127\.0\.0\.1
+git@github\.com
+CloudStorage/\.\.\.

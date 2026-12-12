@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "life-workspace",
+  "description": "Build a personal workspace your AI agents keep up: a notebook wiki, a rulebook every agent follows, and a private site for your phone.",
+  "owner": {
+    "name": "bpeffer"
+  },
+  "plugins": [
+    {
+      "name": "life-workspace",
+      "description": "Interviews you about how you live and organize, then builds a private git repo with a Markdown notebook wiki, a tool-neutral AGENTS.md rulebook, and a private website for reading it. Includes the skills that keep it running.",
+      "source": "./plugins/life-workspace",
+      "category": "productivity"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<!-- Notebook site icon. Source for every icon size; regenerate with: node scripts/make-icons.mjs -->
+	<rect width="512" height="512" rx="112" fill="#1c1d22"/>
+	<rect x="132" y="92" width="248" height="328" rx="30" fill="#f2f2f7"/>
+	<rect x="186" y="92" width="14" height="328" fill="#1c1d22"/>
+	<g stroke="#1c1d22" stroke-width="20" stroke-linecap="round">
+		<line x1="236" y1="196" x2="338" y2="196"/>
+		<line x1="236" y1="256" x2="338" y2="256"/>
+		<line x1="236" y1="316" x2="304" y2="316"/>
+	</g>
+</svg>

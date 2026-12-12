@@ -1,0 +1,22 @@
+---
+// Starlight PageTitle override: adds the page's date (front matter `date`/`endDate`) under the title, and the
+// "generated" note for pages a script writes (front matter `generated`).
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { formatWhen } from '../../plugins/wiki-dates.mjs';
+const data = Astro.locals.starlightRoute.entry.data as Record<string, unknown>;
+const when = formatWhen(data.date, data.endDate);
+// Generated pages (front matter `generated`) say so, so nobody edits them by hand.
+const generated = data.generated === true ? "Generated every morning; don't edit." : typeof data.generated === 'string' ? data.generated : '';
+---
+
+<Default />
+{when && <p class="wiki-when">{when}</p>}
+{generated && <p class="wiki-generated">{generated}</p>}
+
+<style>
+	.wiki-when {
+		margin-top: 0.25rem;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-lg);
+	}
+</style>
