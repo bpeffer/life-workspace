@@ -40,6 +40,7 @@ site/                              the code that builds the site from wiki/
 - **Project memory holds pointers, not facts.** `projects/<slug>/memory.md` keeps the project's purpose, where its facts live (wiki pages, files, code repo), how to use or rebuild its tools, technical working state, and a short dated log. It never restates a preference or decision the wiki owns. When {{NAME}} changes one, update the wiki page first, then bring scripts and tools in line, and add only a log line to memory. The log keeps at most about 10 short entries and no figures (those belong to the wiki); `git log` is the full history.
 - **Point to wiki pages by repo path** (`wiki/travel-events/packing-list.md`), or with a relative link from inside the wiki.
 - **Agent memory is a pointer cache.** Any agent's own memory keeps working style and pointers ("packing list: wiki/travel-events/packing-list.md"), never full copies of facts. Facts in old logs are history; check them against the wiki before using them as current.
+- **Share what you learn about {{NAME}}.** When {{NAME}} corrects how you work and the lesson would hold for any agent, write it where every agent reads it: `USER.md` for how they work and what they prefer, this file or the matching skill for how agents should work. Their correction is the OK to write it down; tell them where you put it. Keep only lessons about your own tool in your own memory, and when you prune that memory, promote anything general you find.
 - **Tasks: could {{NAME}} do it without an agent open?** If yes, it goes in {{TASKS_HOME}}: calls, errands, purchases, paperwork, money moves, decisions with other people, and solo steps that feed a project (downloading a statement, approving a plan, measuring a room). The task covers only their step; whatever an agent does with the result stays in `.agents/backlog.md`, linked both ways. If it happens in a session with an agent (answering questions, a sign-in mid-session, reviewing work together), it stays in the backlog marked **Needs {{NAME}}**, and agents raise it when they next work on that project. A recurring reminder goes on a calendar, not the task list.
 - **Tasks get only what matters.** Add a task only for something important {{NAME}} needs to do at some point, not each small follow-up a larger effort throws off; those stay on the effort's own wiki page. Before adding one, check it isn't already done. When a task's step is done, tick it (`- [x]`, with the date) and move it to Done; if one looks overtaken, ask rather than leaving it open. Never delete tasks.
 - **The wiki is {{NAME}}'s notebook, not agent output.** It holds what they'd write or keep themselves: decisions, rules, plans, lists, references, and short summaries of where things stand, usually one page per topic. Generated material stays out: reports an agent refreshes, run outputs, agent procedures and agent data. If only agents use it, it lives in the working-files folder or this repo. A folder that a script writes on purpose (a generated section) says so in its front matter, and agents never hand-edit it.
@@ -91,10 +92,7 @@ Sections are the top-level folders of `wiki/`; `wiki/index.md` is the home page,
 
 - **Search the wiki first** for any question about {{NAME}}'s notes, plans, lists or references (`grep -ril "<term>" wiki/`, or the connector's code search), and fall back to {{RECORDS}} only for records and files.
 - **Quick capture:** a bullet under "Inbox" at the bottom of `wiki/tasks.md`. Agents file it into the right page and then remove just that bullet; that is the only place agents remove text without asking.
-- **Fact sheets** summarize the main sets of records (insurance, vehicles, taxes, housing, identity documents). To answer a question about a record, read the fact sheet first and open the file only for detail. When a record is added, update its fact sheet. Fact sheets never hold account, policy, license, passport or ID numbers.
-- **Folders that work like databases** (projects, recipes, trips and any others {{NAME}} keeps) have an `index.md` table of every entry and one page per entry. When you add an entry, add its row to the index table too.
-- **Archives:** pages that are no longer current move to `wiki/archive/<section>/`, linked last from their old section's index. Archiving keeps a page's wording.
-- **Pages have a shape.** Open with where it stands, keep one home per fact, and rewrite sections in place instead of appending dated paragraphs. The rules and page types are in `wiki/_style.md`.
+- **Write pages to `wiki/_style.md`**, and follow the `wiki` skill for front matter, embeds, the database folders, fact sheets and archives.
 - **Keep {{NAME}}'s own wording.** Agents may write summary and documentation pages, but never silently reword, cut or tidy what {{NAME}} wrote.
 - **May without asking:** add notes, file Inbox items, create pages in a section, add entries to database folders, add and tick tasks, append to pages, fix broken links. **Ask first** before deleting, rewriting or reorganizing {{NAME}}'s pages, moving pages between sections, or adding a section.
 - The wiki holds notes, not files. Records, large attachments, and spreadsheets with working formulas stay in {{RECORDS}}, linked from the page. Small CSVs, PDFs and self-contained HTML views can sit beside a page and be embedded (see `wiki/_style.md`).
@@ -127,10 +125,11 @@ Read `USER.md`, `.agents/project-index.md`, and the relevant project's `projects
 - Update the project's page in `wiki/projects/` (and its dashboard row) when status, focus or next step changed.
 - Put any clean output or record in {{RECORDS}}.
 
-## Safety
+## Needs {{NAME}}'s OK first
 
-- Don't delete unclear or possibly important files without asking.
-- Before moving a mixed or large collection, propose a disposition map (source → destination → reason) and get approval.
-- After a move, check the source, the destination and any links.
-- Avoid vague folder names such as `Misc`, `Old Files`, `Latest` or `Stuff`.
-- Sending messages as {{NAME}}, buying, paying, booking, submitting forms, or contacting anyone needs {{NAME}}'s OK every time.
+- Sending anything as {{NAME}}, buying, paying, booking, submitting forms, or contacting anyone on their behalf, every time.
+- Deleting, moving or reorganizing their files or wiki pages, moving pages between sections, adding a section, or rewriting their own wording. Unclear or possibly important files stay where they are until {{NAME}} confirms.
+- For a mixed or large collection, show a disposition map (source → destination → reason) first, and check the source, the destination and any links after the move.
+- Rule or skill changes they didn't ask for.
+
+Name folders for what they hold; vague names such as `Misc`, `Old Files`, `Latest` or `Stuff` make things hard to find.

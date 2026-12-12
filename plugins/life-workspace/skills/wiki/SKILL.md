@@ -45,6 +45,11 @@ Image syntax pointing at a file renders it inline (details in `_style.md`): `![C
 
 Pages marked `generated:` in front matter are written by a script. Never hand-edit them; change the script.
 
+## Fact sheets and archives
+
+- Fact sheets summarize the main sets of records (insurance, vehicles, taxes, housing, identity documents). To answer a question about a record, read the fact sheet first and open the file only for detail. When a record is added, update its fact sheet. Fact sheets link the records and never hold account, policy, license, passport or ID numbers.
+- Pages that are no longer current move to `wiki/archive/<section>/`, linked last from their old section's index, so a section's current pages stand on their own. Archiving keeps a page's wording.
+
 ## Folders that work like databases
 
 Projects and any collections (recipes, trips, reading lists) have an `index.md` with a table of every entry, plus one page per entry. When you add or change an entry, keep its row in the index table in step. Project pages open with a Status section (status, focus, next step), and `wiki/projects/index.md` mirrors it.
