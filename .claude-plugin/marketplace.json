@@ -11,6 +11,12 @@
       "description": "Interviews you about how you live and organize, then builds a private git repo with a Markdown notebook wiki, a tool-neutral AGENTS.md rulebook, and a private website for reading it. Includes the skills that keep it running.",
       "source": "./plugins/life-workspace",
       "category": "productivity"
+    },
+    {
+      "name": "meal-planning",
+      "description": "Plans each week's meals around your calendar, pantry, season and budget, builds the shopping list, and can fill an online grocery cart. An add-on for a life workspace.",
+      "source": "./plugins/meal-planning",
+      "category": "productivity"
     }
   ]
 }

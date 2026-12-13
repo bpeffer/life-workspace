@@ -1,0 +1,24 @@
+{
+  "_about": "Answers for the fictional household in scripts/sample-workspace.py. Placeholders the workspace already fills (NAME, TODAY) come from there.",
+  "values": {
+    "SECTION": "food",
+    "VIEW": "wiki",
+    "MEALS": "dinners",
+    "PLANNING_DAY": "Sunday",
+    "ORDERING": "browser",
+    "ORDERING_WHERE": "the neighborhood grocery's pickup site",
+    "RECEIPTS": "email",
+    "CALENDAR": "off",
+    "BUDGET_SOURCE": "rules",
+    "EATERS": "- Sam and Alex, every dinner.\n- Sam works rotating shifts, so two nights a week dinner has to reheat well.",
+    "DIETARY": "- Alex doesn't eat pork.\n- No allergies.",
+    "MEALS_RULE": "- Dinners only. Breakfasts and lunches are on their own.",
+    "WEEK_SHAPE": "- Cook four nights; keep two no-shopping backups.\n- Weeknights: 30 minutes hands-on at most. Weekends: up to an hour.\n- Leftovers are welcome for lunch.",
+    "STAPLES": "- Eggs, milk, bread, rice, pasta, canned tomatoes, onions, garlic, olive oil.\n- Snacks and drinks: popcorn, fruit, sparkling water.",
+    "FAVORITES": "- Love: Mexican, Thai, anything on a sheet pan.\n- Skip: mushrooms (Sam).",
+    "BUDGET_RULE": "- $600 a month for groceries.",
+    "SHOPPING": "- Pickup from the neighborhood grocery on Sunday; an agent may fill the cart and stops there.\n- Group the list by produce, meat, dairy, pantry, frozen.",
+    "RECEIPTS_RULE": "- Read the order email to update the pantry. No need to keep receipts."
+  },
+  "opt_ins": []
+}

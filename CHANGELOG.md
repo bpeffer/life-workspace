@@ -1,5 +1,9 @@
 # Changelog
 
+## meal-planning 0.1.0
+
+The first add-on. Its setup interviews you about who's eating, dietary needs, the week's shape, staples, favorites, budget and how you shop, then installs a rules page, a starter list of dinner formulas, a meal plan page, the week, pantry and history files, and the `meal-planning` skill. Each week it closes out the last one, drafts the next around your calendar, pantry, season and budget, and builds a Need / Check first / Have shopping list. Optional: fill an online grocery cart in your own browser (it stops at the cart), read order emails or receipt photos into the pantry, check your calendar, and take the grocery budget from the household-ledger add-on once it exists. Install with `/plugin install meal-planning@life-workspace`, then "set up meal planning".
+
 ## 0.3.0
 
 The frame for add-ons: optional systems, each its own plugin in this marketplace, that plug into a workspace. New workspaces get `.agents/standards/addons.md`, which says what every add-on installs (a rules page, settings, a managed skill, a project, a manifest entry in `.agents/addons.json`) and how updates replace a managed skill without touching anyone's own rules. The new `addons` skill lists, adds, updates and removes add-ons, and adds the standard to workspaces built before this version. Setup now mentions add-ons at the end. For authors: `scripts/new-addon.py` starts one from a skeleton, `scripts/sample-workspace.py --addons` installs add-ons into the test workspace, `scripts/check-addon-skeleton.sh` tests the frame, and `docs/writing-an-addon.md` explains it. No add-ons are released yet; meal planning comes first.

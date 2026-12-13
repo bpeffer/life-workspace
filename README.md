@@ -67,7 +67,11 @@ The `publish-site` skill walks you through whichever you pick, and you can switc
 
 Add-ons are optional systems that plug into your workspace, each a plugin in this marketplace with its own short setup interview. They're built around your setup, not mine: your stores, your banks, your devices. Every outside connection is optional, with a manual path that always works.
 
-Planned, in this order: **meal planning** (weekly dinners, a shopping list, an optional grocery order), **later board** (links saved from your phone, sorted into cards to act on), and **household ledger** (statements or a bank feed, categorized into a budget section of your wiki). None is released yet.
+| Add-on | What it does | Status |
+|---|---|---|
+| `meal-planning` | Plans each week's dinners around your calendar, pantry, season and budget; builds the shopping list; can fill your store's online cart (it always stops before checkout) | Released |
+| `later-board` | Links saved from your phone, sorted into cards to act on, park or drop | Planned |
+| `household-ledger` | Statements or a bank feed, categorized into a budget section of your wiki | Planned |
 
 Install one with `/plugin install <name>@life-workspace`, then say "set up <name>". Writing your own: [docs/writing-an-addon.md](docs/writing-an-addon.md).
 

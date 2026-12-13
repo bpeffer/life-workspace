@@ -1,0 +1,12 @@
+{
+  "name": "meal-planning",
+  "version": "0.1.0",
+  "description": "Plans each week's meals around your calendar, pantry, season and budget, builds the shopping list, and can fill an online grocery cart. An add-on for a life workspace built with the life-workspace plugin.",
+  "author": {
+    "name": "bpeffer"
+  },
+  "homepage": "https://github.com/bpeffer/life-workspace",
+  "repository": "https://github.com/bpeffer/life-workspace",
+  "license": "MIT",
+  "keywords": ["life-workspace", "add-on"]
+}

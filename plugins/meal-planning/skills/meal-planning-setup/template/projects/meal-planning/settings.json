@@ -1,0 +1,15 @@
+{
+  "addon": "meal-planning",
+  "section": "{{SECTION}}",
+  "view": "{{VIEW}}",
+  "meals": "{{MEALS}}",
+  "planning_day": "{{PLANNING_DAY}}",
+  "schedule": null,
+  "integrations": {
+    "ordering": "{{ORDERING}}",
+    "ordering_where": "{{ORDERING_WHERE}}",
+    "receipts": "{{RECEIPTS}}",
+    "calendar": "{{CALENDAR}}",
+    "budget": "{{BUDGET_SOURCE}}"
+  }
+}
