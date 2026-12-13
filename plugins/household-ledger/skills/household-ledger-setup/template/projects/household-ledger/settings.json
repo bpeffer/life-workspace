@@ -1,0 +1,21 @@
+{
+  "addon": "household-ledger",
+  "section": "{{SECTION}}",
+  "rules_page": "wiki/{{SECTION}}/household-ledger-rules.md",
+  "budget_dir": "wiki/{{SECTION}}/budget",
+  "view": "{{VIEW}}",
+  "wiki_detail": "{{WIKI_DETAIL}}",
+  "people": [{{PEOPLE_JSON}}],
+  "bank_feed": "{{BANK_FEED}}",
+  "upload_inbox": "{{UPLOAD_INBOX}}",
+  "answers": "projects/household-ledger/answers.csv",
+  "manual": "projects/household-ledger/manual.csv",
+  "database": null,
+  "question_floor": 25,
+  "mixed_floor": 75,
+  "transfer_days": 4,
+  "checkin_day": {{CHECKIN_DAY_NUMBER}},
+  "package": "lw-ledger {{VERSION}}",
+  "schedule": null,
+  "accounts": {{ACCOUNTS_JSON}}
+}

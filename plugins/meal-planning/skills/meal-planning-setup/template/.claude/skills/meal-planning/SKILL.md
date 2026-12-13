@@ -108,7 +108,9 @@ Update the pantry from what came home: mark items `have`, add new ones, and re-c
 
 ## Budget
 
-`integrations.budget` is `rules` (a monthly number on the rules page; keep the month's running total in the current week's Notes), `ledger` (the household-ledger add-on's Groceries line, read at the start of each draft), or `off`. Size the list to what's left, and say so when a week would go over.
+`integrations.budget` is `rules` (a monthly number on the rules page; keep the month's running total in the current week's Notes), `ledger` (the household-ledger add-on's grocery line, read at the start of each draft), or `off`. Size the list to what's left, and say so when a week would go over.
+
+With `ledger`, read `data/lines.csv` inside the ledger's Budget folder (`budget_dir` in `projects/household-ledger/settings.json`, usually `wiki/<section>/budget/`). It holds this month's lines as `label, spent, target, pace, state`; use the row whose `label` is the grocery line the meal-planning rules page names (Groceries unless it says otherwise). Left this month is `target` minus `spent`. The ledger only sees what has posted or been imported, so say how current it is (the Budget page's "Data through").
 
 ## Formulas
 

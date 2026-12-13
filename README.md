@@ -71,7 +71,7 @@ Add-ons are optional systems that plug into your workspace, each a plugin in thi
 |---|---|---|
 | `meal-planning` | Plans each week's dinners around your calendar, pantry, season and budget; builds the shopping list; can fill your store's online cart (it always stops before checkout) | Released |
 | `later-board` | Links you save on the go (phone share sheet, your task Inbox, an email label, or a pasted batch), sorted each week into cards you pursue, park or drop | Released |
-| `household-ledger` | Statements or a bank feed, categorized into a budget section of your wiki | Planned |
+| `household-ledger` | Your bank's statement downloads (CSV, OFX, PDF) or a bank feed, categorized against your own budget lines, tied to statement balances, and written into a Budget section of your wiki; it asks about what it can't tell and learns from your answers. Installs a small Python program; the database stays on your computer | Released |
 
 Install one with `/plugin install <name>@life-workspace`, then say "set up <name>". Writing your own: [docs/writing-an-addon.md](docs/writing-an-addon.md).
 

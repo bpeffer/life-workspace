@@ -33,6 +33,10 @@ plugins/<name>/
 - **Nothing personal.** Examples use the fictional household in `scripts/sample-workspace.py`. The scrub check runs on every push.
 - **Placeholders:** `{{NAME}}`, `{{TODAY}}` and `{{VERSION}}` are filled for every add-on; `{{SECTION}}` and anything else come from `sample.json` in tests and from the interview for real. Folder names can hold placeholders.
 
+## When it needs a program
+
+Most add-ons are only skills and files. One that needs real code (the household ledger's importers and pipeline) keeps it in this repo under `packages/<name>/`, with its own tests and made-up fixtures, so one repo, one scrub check and one release cover it. Setup installs it from the repo at the add-on's release tag, `<addon>-v<version>` (for example `uv tool install "<package> @ git+https://github.com/bpeffer/life-workspace@<addon>-v<version>#subdirectory=packages/<name>"`), and the update skill reinstalls it at the new tag. Anything the program keeps that could identify someone (a database, credentials) stays on the person's computer, outside the workspace and any synced folder.
+
 ## Test it
 
 ```bash
@@ -47,4 +51,4 @@ Then run the real setup skill once, by hand, in a copy of the sample workspace, 
 
 ## Release it
 
-Set the add-on's `version` in its `plugin.json`, add a `## <name> <version>` entry to `CHANGELOG.md` (with any steps an update needs beyond swapping files), and push. Add-ons are versioned on their own; the core's version moves only when the core changes.
+Set the add-on's `version` in its `plugin.json`, add a `## <name> <version>` entry to `CHANGELOG.md` (with any steps an update needs beyond swapping files), and push. An add-on with a package also gets its tag, `<name>-v<version>`, pushed with it; run the package's tests first. Add-ons are versioned on their own; the core's version moves only when the core changes.

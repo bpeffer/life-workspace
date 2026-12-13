@@ -1,0 +1,12 @@
+{
+  "name": "household-ledger",
+  "version": "0.1.0",
+  "description": "Turns a bank feed or statement downloads into an honest monthly picture of household spending, categorized against your budget lines, with a generated Budget section in your wiki. An add-on for a life workspace built with the life-workspace plugin.",
+  "author": {
+    "name": "bpeffer"
+  },
+  "homepage": "https://github.com/bpeffer/life-workspace",
+  "repository": "https://github.com/bpeffer/life-workspace",
+  "license": "MIT",
+  "keywords": ["life-workspace", "add-on"]
+}

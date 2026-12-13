@@ -23,6 +23,12 @@
       "description": "Collects links you save on the go and sorts them each week into themed cards you mark Pursue, Someday or Drop. An add-on for a life workspace.",
       "source": "./plugins/later-board",
       "category": "productivity"
+    },
+    {
+      "name": "household-ledger",
+      "description": "Turns a bank feed or statement downloads into an honest monthly picture of household spending, categorized against your budget lines, with a generated Budget section in your wiki. An add-on for a life workspace.",
+      "source": "./plugins/household-ledger",
+      "category": "productivity"
     }
   ]
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## household-ledger 0.1.0
+
+The third add-on, and the first with a program of its own: `lw-ledger`, a small Python package in `packages/ledger/` that setup installs at the tag `household-ledger-v0.1.0`. Setup asks who shares the money, your accounts by nickname (never numbers) and whose each is, how each one's data comes in, your budget lines and targets, mixed merchants, one-time and reimbursed rules, how much detail the wiki shows, and when you check in. Data comes from statement downloads you drop in an upload folder (CSV through a column mapping set once per account, OFX/QFX, and PDF through `generic`, `table` and `two_column` parsers), an optional bank feed (SimpleFIN; the Bridge service that connects most US banks is paid, and its access URL lives in your OS keychain), and a manual CSV for cash. The program pairs transfers between your own accounts, ties statements to their balances, categorizes against the lines on your rules page, learns rules from your answers, asks about what it can't tell (questions keep ids like `q12` until answered), and writes a generated Budget section into your wiki: this month against its targets, a page per month, and the questions. Answers go in an append-only `answers.csv`; a monthly check-in closes each month with one call on the line furthest over. The database stays on your computer, outside the workspace and any synced folder, and a privacy check refuses to write a page that could identify an account. Agents read and summarize; they never move money or sign in to a bank. Install with `/plugin install household-ledger@life-workspace`, then "set up the household ledger".
+
+## meal-planning 0.1.1
+
+The `ledger` budget option now reads the household-ledger add-on's `data/lines.csv` in its Budget folder, using the grocery line the meal-planning rules page names. Update with the `meal-planning-update` skill; nothing else to do.
+
 ## later-board 0.1.0
 
 The second add-on. Setup asks how you'll save links (a phone share-sheet shortcut, the Inbox in your task list, an email label, pasting a batch), your card sections, where reference links like recipes and books should go, how to treat paid products, and how long undecided cards wait. Each sort routes every link to a card, a wiki page or the drop list; cards say what you could do and give an honest take; you mark them Pursue, Someday or Drop, and Pursue turns into a task, an agent backlog item or a short answer. Inbox files stay append-only, and the board shows as a wiki page or a Claude artifact. Install with `/plugin install later-board@life-workspace`, then "set up the Later board".

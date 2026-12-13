@@ -1,0 +1,21 @@
+{
+  "_about": "Answers for the fictional household in scripts/sample-workspace.py. Placeholders the workspace already fills (NAME, TODAY) come from there.",
+  "values": {
+    "SECTION": "money",
+    "VIEW": "wiki",
+    "WIKI_DETAIL": "totals",
+    "BANK_FEED": "off",
+    "CHECKIN_DAY_NUMBER": "5",
+    "PEOPLE_JSON": "\"Sam\", \"Alex\"",
+    "UPLOAD_INBOX": "~/Drive/Projects/Household Ledger/inbox",
+    "ACCOUNTS_JSON": "[\n    {\"nickname\": \"Joint checking\", \"type\": \"checking\", \"owner\": \"joint\", \"source\": \"statements\", \"csv\": null},\n    {\"nickname\": \"Shared card\", \"type\": \"card\", \"owner\": \"joint\", \"source\": \"statements\"},\n    {\"nickname\": \"Sam card\", \"type\": \"card\", \"owner\": \"Sam\", \"source\": \"statements\", \"pdf\": {\"parser\": \"generic\"}},\n    {\"nickname\": \"Cash\", \"type\": \"cash\", \"owner\": \"joint\", \"source\": \"manual\"}\n  ]",
+    "HOUSEHOLD_MONEY": "- Sam and Alex share one joint checking account and one shared card for everything household.\n- Each keeps a personal card for their own spending; Sam's counts toward the budget, Alex's doesn't.",
+    "ACCOUNTS_TABLE": "| Account | Type | Whose | How it comes in |\n|---|---|---|---|\n| Joint checking | Checking | Joint | CSV download, monthly |\n| Shared card | Card | Joint | OFX download, monthly |\n| Sam card | Card | Sam | PDF statement |\n| Cash | Cash | Joint | Typed into manual.csv |",
+    "BUDGET_LINES": "| Line | Group | Monthly target | Matches |\n|---|---|---|---|\n| Rent | bills | $1,650 | parkside |\n| Utilities | bills | $150 | power & light, water dept |\n| Groceries | everyday | $600 | harvest mkt, grocer |\n| Dining out | everyday | $200 | bakery, taqueria |\n| Gas | everyday | $120 | gas-n-go |\n| Subscriptions | everyday | $40 | |\n| Pets | everyday | $80 | vet |\n| Personal | personal | $150 | |\n| Travel | one-time | | airline |\n| Pay | income | | payroll |",
+    "MIXED_MERCHANTS": "- Bigbox\n- Online marketplace",
+    "SPECIAL_RULES": "- Travel and anything over $500 that won't repeat is one-time.\n- Work expenses Sam's employer pays back are not spending.\n- Each of us gets $150 a month of personal money; it's the Personal line.",
+    "DETAIL_RULE": "- Monthly totals by line only; no transaction rows on the site.",
+    "CHECKIN_RULE": "- On the 5th, Sam and Alex together, about 15 minutes, once last month's statements are in.\n- The daily run is by hand for now."
+  },
+  "opt_ins": []
+}
