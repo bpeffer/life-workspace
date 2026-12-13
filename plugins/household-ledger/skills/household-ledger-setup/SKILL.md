@@ -22,7 +22,7 @@ One screen: the wiki section, the rules page and the Budget folder; the accounts
 ## 3. Install the files
 
 1. Copy `template/` into the workspace root, filling every `{{PLACEHOLDER}}` from the interview and the workspace's own values (`{{NAME}}`, `{{TODAY}}`, `{{SECTION}}`, which is a folder in `wiki/`). `{{ACCOUNTS_JSON}}` is the settings `accounts` list as JSON; `{{PEOPLE_JSON}}` is the names as JSON strings. Folder names can hold placeholders too. Resolve `<!-- setup:if NAME -->` blocks as the core setup does, then remove every remaining `<!-- setup ... -->` comment.
-2. Add the skill's row to `AGENTS.md` › Skills, the project's row to `wiki/projects/index.md` and `.agents/project-index.md`, and links to the rules page and the Budget page from its section's `index.md`.
+2. Add the skill's row to `AGENTS.md` › Skills, the project's row to `.agents/project-index.md` (and to `wiki/projects/index.md` only if that dashboard is a hand-kept table; one built from project pages lists the new page by itself), and links to the rules page and the Budget page from its section's `index.md`.
 3. Write the manifest entry in `.agents/addons.json` (create the file as `{}` if it's missing): version from this plugin's `plugin.json`, `installed` and `updated` today, and the SHA-256 fingerprint of each managed file (the skill).
 4. Check nothing is left: `grep -rn "{{\|setup:" <the files you wrote>` prints nothing, and `settings.json` parses as JSON.
 

@@ -10,7 +10,7 @@ Add-ons are optional systems from the life-workspace marketplace (a meal planner
 | Settings | `projects/<addon>/settings.json` | Setup writes it; agents and {{NAME}} change it: stores, inboxes, sources, the view, the schedule (never secrets) |
 | Skill | `.claude/skills/<addon>/SKILL.md` | The add-on only. It holds the method, never anyone's specifics |
 | Project rules and memory | `projects/<addon>/AGENTS.md`, `CLAUDE.md`, `memory.md` | As for any project |
-| Project page | `wiki/projects/<addon>.md` and a dashboard row | As for any project |
+| Project page | `wiki/projects/<addon>.md`, which the dashboard lists | As for any project |
 | Skill row | `AGENTS.md` › Skills | Setup adds it |
 | Data | Plain files (Markdown, CSV, JSON) in `projects/<addon>/data/` or the working-files folder | The skill |
 | View (optional) | A Claude artifact, or wiki pages | The skill; files stay the source of truth |

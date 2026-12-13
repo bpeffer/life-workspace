@@ -44,7 +44,7 @@ site/                              the code that builds the site from wiki/
 - **Tasks: could {{NAME}} do it without an agent open?** If yes, it goes in {{TASKS_HOME}}: calls, errands, purchases, paperwork, money moves, decisions with other people, and solo steps that feed a project (downloading a statement, approving a plan, measuring a room). The task covers only their step; whatever an agent does with the result stays in `.agents/backlog.md`, linked both ways. If it happens in a session with an agent (answering questions, a sign-in mid-session, reviewing work together), it stays in the backlog marked **Needs {{NAME}}**, and agents raise it when they next work on that project. A recurring reminder goes on a calendar, not the task list.
 - **Tasks get only what matters.** Add a task only for something important {{NAME}} needs to do at some point, not each small follow-up a larger effort throws off; those stay on the effort's own wiki page. Before adding one, check it isn't already done. When a task's step is done, tick it (`- [x]`, with the date) and move it to Done; if one looks overtaken, ask rather than leaving it open. Never delete tasks.
 - **The wiki is {{NAME}}'s notebook, not agent output.** It holds what they'd write or keep themselves: decisions, rules, plans, lists, references, and short summaries of where things stand, usually one page per topic. Generated material stays out: reports an agent refreshes, run outputs, agent procedures and agent data. If only agents use it, it lives in the working-files folder or this repo. A folder that a script writes on purpose (a generated section) says so in its front matter, and agents never hand-edit it.
-- **New scripts go in git.** Small scripts for a project live in this repo under `projects/<slug>/tools/` (shared tools in `.agents/tools/`). Apps and sites get their own repos.
+- **New scripts go in git.** Small scripts for a project live in this repo under `projects/<slug>/tools/` (shared tools in `.agents/tools/`), and a hosted single-file page's source (a Claude artifact, for example) sits in its project folder beside the memory that says how to republish it. Apps and sites get their own repos.
 - **Keep git, package installs and builds out of cloud-synced folders** (Google Drive, iCloud, Dropbox, OneDrive): sync tools mangle `.git` and `node_modules`.
 - **Git: {{GIT_HABIT}}** Pull first, keep each commit small with a clear message, and never force-push or rewrite history. A rule change {{NAME}} didn't ask for is raised with them first; once they agree, commit it and say what changed.
 - **Write rules as positive guidance.** When you add or change a rule, skill or the style guide, describe the result you want in general terms. Keep one-off items out of it.
@@ -113,7 +113,7 @@ When {{NAME}} asks to file a document, or an agent finds one that should be file
 
 ## Project visibility
 
-The dashboard is `wiki/projects/index.md`: one row per active, deferred, review-needed, or recently closed effort, linking to one page per project. Each page opens with a short Status section (status, current focus, next step). The project's page is the only owner of its status, focus and next step; keep the dashboard row in step. `.agents/project-index.md` is a thin agent-readable list (project, status, pointers) and never repeats focus or next step.
+The dashboard is `wiki/projects/index.md`: active, review-needed, deferred and closed efforts, one row each, built from one page per project whenever the site builds. Each page opens with a short Status section (status, focus, next step, last reviewed), and its `**Status:**` line starts with Active, Review, Deferred or Archived so the dashboard can group it. The project's page is the only owner of its status, focus and next step; change the page and the dashboard follows. `.agents/project-index.md` is a thin agent-readable list of pointers and never repeats status, focus or next step.
 
 ## Before substantial work
 
@@ -124,7 +124,7 @@ Read `USER.md`, `.agents/project-index.md`, and the relevant project's `projects
 - Update the wiki page that owns any fact or decision that changed.
 - Update the project's `memory.md` when a pointer, workflow or technical state changed.
 - Add new agent work to `.agents/backlog.md`, and anything {{NAME}} can do alone to {{TASKS_HOME}}.
-- Update the project's page in `wiki/projects/` (and its dashboard row) when status, focus or next step changed.
+- Update the Status section of the project's page in `wiki/projects/` when status, focus or next step changed; the dashboard is built from it.
 - Put any clean output or record in {{RECORDS}}.
 
 ## Needs {{NAME}}'s OK first

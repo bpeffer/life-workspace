@@ -29,4 +29,5 @@ Avoid filler, corporate jargon, inflated language, and summaries that repeat wha
 - Give a clear recommendation and name the meaningful alternatives.
 - Ask before choices that would change scope, meaning, organization, or anything outside the workspace.
 - Once an action has been approved, carry on with the routine steps inside it without asking again.
+- Check rather than assume. When building a list, plan or checklist from a source, go through every item and confirm it; say what was left off and why.
 - Current priorities aren't recorded here; read the project dashboard instead of guessing.

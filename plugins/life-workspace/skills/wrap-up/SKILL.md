@@ -5,7 +5,7 @@ description: "Use at the end of substantial work on a project in a life workspac
 
 # Wrap-up
 
-Facts and decisions live in the wiki; agent context lives in the rest of the repo. Each project keeps pointer-style memory in `projects/<slug>/memory.md`. Status lives in two places that must agree: the project's page in `wiki/projects/` (with the dashboard row in `wiki/projects/index.md`) and the thin list in `.agents/project-index.md`.
+Facts and decisions live in the wiki; agent context lives in the rest of the repo. Each project keeps pointer-style memory in `projects/<slug>/memory.md`. Status, focus and next step live only on the project's page in `wiki/projects/`; the dashboard, `wiki/projects/index.md`, is built from those pages, and `.agents/project-index.md` holds only pointers.
 
 ## 1. Did anything material change?
 
@@ -23,15 +23,15 @@ Edit `projects/<slug>/memory.md` in place, reading the file first:
 - One dated line in `## Log` per meaningful change, with no figures. Keep about 10 lines at most and drop the oldest.
 - No credentials or tokens, and no raw transcripts.
 
-A new project gets `projects/<slug>/AGENTS.md`, `CLAUDE.md` and `memory.md` from `.agents/templates/`, a page in `wiki/projects/` (copy `wiki/projects/_project-template.md`) and a dashboard row.
+A new project gets `projects/<slug>/AGENTS.md`, `CLAUDE.md` and `memory.md` from `.agents/templates/`, and a page in `wiki/projects/` (copy `wiki/projects/_project-template.md`), which puts it on the dashboard. If the dashboard is an older hand-kept table, add its row there too.
 
 ## 4. The project index
 
-Touch `.agents/project-index.md` only if the project is new or archived, its status changed, or its pointers changed.
+Touch `.agents/project-index.md` only if the project is new or archived, or its pointers changed.
 
 ## 5. The project's page
 
-Change only what changed in its Status section (status, focus, next step, last reviewed), refresh its short "Where it stands" summary, and bring the dashboard row in `wiki/projects/index.md` in line. Don't touch the person's own text.
+Change only what changed in its Status section (status, focus, next step, last reviewed), and refresh its short "Where it stands" summary. The dashboard follows the page; its `**Status:**` line must start with Active, Review, Deferred or Archived, or the project drops off it. (An older hand-kept dashboard table needs its row brought in line.) Don't touch the person's own text.
 
 ## 6. Outputs
 

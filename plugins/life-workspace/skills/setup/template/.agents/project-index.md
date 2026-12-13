@@ -1,8 +1,8 @@
 # Project index
 
-The agent-readable list of projects. The human dashboard is `wiki/projects/index.md`, with one page per project in `wiki/projects/`; those pages own status, current focus and next step. This table holds only status and pointers.
+The agent-readable list of projects and where each one's things live. Status, focus and next step belong to each project's page in `wiki/projects/`, and the dashboard (`wiki/projects/index.md`) is built from those pages, so this table holds only pointers.
 
-Edit it only when a project is added or archived, its status changes, or its pointers change. Status values: `Active`, `Review`, `Deferred`, `Archived`, matching the wiki.
+Edit it only when a project is added or archived, or its pointers change.
 
-| Project | Status | Memory and canonical places | Where outputs go |
-| --- | --- | --- | --- |
+| Project | Memory and canonical places | Where outputs go |
+| --- | --- | --- |

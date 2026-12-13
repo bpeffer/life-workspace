@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+The Projects dashboard is now built from the project pages. Each project's page keeps its status, focus, next step and last reviewed date in its Status section, and `wiki/projects/index.md` draws its Active, Review, Deferred and Archived tables from those pages with `pages` embeds, so there's no second copy to keep in step. `.agents/project-index.md` drops its Status column and holds only pointers. The pre-push check now also fails when a project page's `**Status:**` line doesn't start with Active, Review, Deferred or Archived (it would drop off the dashboard), or when a project's memory log runs past about 10 entries, and warns when a memory file grows past 25 KB. Two rules join: a hosted single-file page's source (a Claude artifact, for example) lives in its project folder beside the memory that says how to republish it, and `USER.md`'s working style starts with "check rather than assume" when building a list or plan from a source.
+
+Existing workspaces: replace each table in `wiki/projects/index.md` with the matching `pages` embed from the template (your site needs 0.4.0's `site/`), make sure every project page's `**Status:**` line starts with one of the four values, drop the Status column from `.agents/project-index.md`, and copy `.agents/tools/check-agent-files.sh` from the template.
+
+## meal-planning 0.1.2, later-board 0.1.1, household-ledger 0.1.1
+
+Setup adds a dashboard row only when the Projects dashboard is a hand-kept table; one built from project pages lists the add-on's page by itself. Nothing to do on update.
+
 ## 0.4.0
 
 Pages can be more visual. The wiki site draws three new charts: a story timeline for a life or a history (era headings, ranges, links, approximate dates shown as approximate), spans for overlapping periods on lanes across the years, and a line chart. Any chart can now be written inline in a ```` ```chart ```` block instead of a CSV file. ```` ```mermaid ```` blocks become diagrams in the site's colors (flowcharts, mind maps, sankeys, gantts, quadrant charts and more), loaded only on pages that have one. A captioned picture becomes a figure, and several pictures in one paragraph become a gallery. A `pages` embed builds an index table from facts on each page, so an index needn't keep a second copy. The style guide has a new Visuals section (when a visual earns its place, phone first, color only where it means something, choosing one), and new workspaces get a live gallery at `wiki/reference/visual-components.md`.

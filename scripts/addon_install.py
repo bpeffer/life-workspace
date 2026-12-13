@@ -59,10 +59,15 @@ def install(addon_dir, workspace, base_values, today):
     section = values["SECTION"]
     short = manifest_src["description"].split(" An add-on for")[0]
     _insert_row(ws / "AGENTS.md", "| Skill |", f"| `{name}` | {short} (managed by the {name} add-on) |")
-    _insert_row(ws / "wiki/projects/index.md", "| Project |",
-                f"| [{title}](./{name}.md) | {section} | Set up {today} | The next regular run | {today} |")
-    _insert_row(ws / ".agents/project-index.md", "| Project |",
-                f"| {title} | Active | `projects/{name}/memory.md`, `wiki/{section}/{name}-rules.md` | `projects/{name}/data/` |")
+    # A dashboard built from project pages lists the add-on's page by itself; an older hand-kept one gets a row.
+    dash = ws / "wiki/projects/index.md"
+    if "\n| Project |" in dash.read_text():
+        _insert_row(dash, "| Project |",
+                    f"| [{title}](./{name}.md) | {section} | Set up {today} | The next regular run | {today} |")
+    pidx = ws / ".agents/project-index.md"
+    status = "Active | " if "| Status |" in pidx.read_text() else ""
+    _insert_row(pidx, "| Project |",
+                f"| {title} | {status}`projects/{name}/memory.md`, `wiki/{section}/{name}-rules.md` | `projects/{name}/data/` |")
     idx = ws / "wiki" / section / "index.md"
     if idx.exists():
         idx.write_text(idx.read_text().rstrip("\n") + f"\n\n- [{title} rules](./{name}-rules.md)\n")
