@@ -38,6 +38,7 @@
 	--hl-cat-groceries: #8dbf3f; --hl-cat-dining: #f06aa6; --hl-cat-gas: #94a3b8; --hl-cat-pets: #c99a6e;
 	--hl-cat-home: #d9a43a; --hl-cat-subs: #d27bdb; --hl-cat-other: #8e8e93;
 	--hl-card: var(--sl-color-gray-6); --hl-muted: var(--sl-color-gray-2); --hl-text: var(--sl-color-white);
+	--hl-ink: #d4d6dc; --hl-pre2: #8d929e;
 }
 :root[data-theme='light'] {
 	--hl-s1: #0064d2; --hl-s2: #0f766e; --hl-s3: #7c3aed;
@@ -49,6 +50,7 @@
 	--hl-cat-groceries: #4d7c0f; --hl-cat-dining: #be185d; --hl-cat-gas: #475569; --hl-cat-pets: #8b5e34;
 	--hl-cat-home: #a16207; --hl-cat-subs: #86198f; --hl-cat-other: #8e8e93;
 	--hl-card: #f2f2f7; --hl-muted: #6b6b70; --hl-text: #1c1c1e;
+	--hl-ink: #3a3a40; --hl-pre2: #c9c9ce;
 }
 .hl-chart { margin: 1rem 0 1.5rem; color: var(--hl-text); }
 .hl-card { background: var(--hl-card); border-radius: 1.1rem; padding: 1rem; }
@@ -165,3 +167,76 @@
 .sl-markdown-content .wiki-apps a:hover, .sl-markdown-content .wiki-apps a:focus-visible { border-color: var(--sl-color-accent); }
 .wiki-apps strong { font-size: var(--sl-text-base); }
 .wiki-apps span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+
+/* Story timeline (wiki-charts.mjs "timeline story"): a life or a history, in order, nothing folded. A rail with a dot
+   per item; the date sits above the label so long ranges fit a phone. Era headings and Today are pills on the rail. */
+.hl-st { list-style: none; margin: 0; padding: 0; --st-rail: 1.4rem; }
+.hl-st li { margin: 0; position: relative; }
+.hl-st li::before { content: ''; position: absolute; left: calc(var(--st-rail) / 2 - 1px); top: 0; bottom: 0; width: 2px; background: var(--hl-track); }
+.hl-st > li:first-child::before { top: 0.75rem; }
+.hl-st > li:last-child::before { bottom: auto; height: 0.75rem; }
+.hl-st-item { display: grid; grid-template-columns: var(--st-rail) 1fr auto; align-items: start; gap: 0 0.5rem; padding-bottom: 0.9rem; }
+.hl-st-dot { position: relative; z-index: 1; width: 0.6rem; height: 0.6rem; margin: 0.45rem auto 0; border-radius: 50%; background: var(--hl-pre); }
+.is-key .hl-st-dot { width: 0.85rem; height: 0.85rem; margin-top: 0.33rem; background: var(--hl-ink); box-shadow: 0 0 0 3px var(--hl-card); }
+.is-future .hl-st-dot { background: var(--hl-card); border: 2px solid var(--hl-muted); box-sizing: border-box; width: 0.75rem; height: 0.75rem; }
+.is-ongoing .hl-st-dot { background: var(--hl-ink); }
+.hl-st-body { min-width: 0; }
+.hl-st-date { font-size: 0.75rem; font-weight: 600; color: var(--hl-muted); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.hl-st-label { font-weight: 600; line-height: 1.35; }
+.hl-st-label a { color: inherit; text-decoration-color: var(--hl-pre); text-underline-offset: 0.18em; }
+.hl-st-label a:hover { text-decoration-color: currentColor; }
+.is-key .hl-st-label { font-size: 1.05rem; }
+.hl-st-note { font-size: 0.82rem; color: var(--hl-muted); line-height: 1.4; margin-top: 0.1rem; }
+.hl-st-img { width: 4.25rem; height: 4.25rem; object-fit: cover; border-radius: 0.6rem; margin: 0.1rem 0 0; }
+.hl-st-mark { padding: 0.15rem 0 0.9rem; }
+.hl-st-mark span { position: relative; z-index: 1; display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.hl-st-group span { background: var(--hl-card); color: var(--hl-text); outline: 1.5px solid var(--hl-track); }
+.hl-st-today span { background: var(--hl-mark); color: var(--hl-card); }
+.hl-st > .hl-st-mark:first-child::before { top: 0.9rem; }
+
+/* Spans (wiki-charts.mjs "spans"): periods on lanes across the years. Gray for finished, the ink color for what's
+   still going, a scope color only for that person's lane. */
+.hl-sp { position: relative; padding-bottom: 1.4rem; }
+.hl-sp-lane { position: relative; z-index: 1; margin-bottom: 0.55rem; }
+.hl-sp-name { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--hl-muted); margin-bottom: 0.25rem; }
+.hl-sp-track { position: relative; height: 0.7rem; }
+.hl-sp-bar { position: absolute; top: 0; height: 100%; min-width: 3px; border-radius: 999px; }
+.hl-sp-bar.fade-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 0.9rem); mask-image: linear-gradient(to right, transparent, #000 0.9rem); }
+.hl-sp-bar.fade-end { -webkit-mask-image: linear-gradient(to left, transparent, #000 0.9rem); mask-image: linear-gradient(to left, transparent, #000 0.9rem); }
+.hl-sp-bar.fade-start.fade-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 0.9rem, #000 calc(100% - 0.9rem), transparent); mask-image: linear-gradient(to right, transparent, #000 0.9rem, #000 calc(100% - 0.9rem), transparent); }
+.hl-sp-labels { position: relative; isolation: isolate; }
+.hl-sp-label { position: absolute; top: calc(var(--row) * 1.15rem + 0.2rem); white-space: nowrap; font-size: 0.75rem; line-height: 1rem; color: var(--hl-muted); padding-left: 5px; background: var(--hl-card); }
+.hl-sp-label::before { content: ''; position: absolute; z-index: -1; left: 0; bottom: 0.5rem; height: calc(var(--row) * 1.15rem + 0.7rem); border-left: 1px solid var(--hl-pre); }
+.hl-sp-label.is-right { padding: 0 5px 0 0; text-align: right; }
+.hl-sp-label.is-right::before { left: auto; right: 0; }
+.hl-sp-label.is-now { color: var(--hl-text); font-weight: 600; }
+.hl-sp-axis { position: absolute; left: 0; right: 0; bottom: 0; height: 1rem; border-top: 1px solid var(--hl-track); }
+.hl-sp-axis span { position: absolute; top: 0.15rem; transform: translateX(-50%); font-size: 0.68rem; color: var(--hl-muted); font-variant-numeric: tabular-nums; }
+.hl-sp-axis span:first-child { transform: none; }
+.hl-sp-grid span { position: absolute; top: 0; bottom: 1.4rem; width: 1px; border-left: 1px dashed var(--hl-grid); opacity: 0.7; }
+.hl-sp-today { position: absolute; top: 0; bottom: 1.4rem; width: 0; border-left: 2px solid var(--hl-mark); z-index: 2; }
+
+/* Line (wiki-charts.mjs "line") */
+.hl-line svg { display: block; overflow: visible; }
+
+/* Diagrams (```mermaid, drawn by public/wiki.js). The source shows only if drawing fails. */
+.wiki-mermaid { background: var(--hl-card); border-radius: 1.1rem; padding: 1rem; }
+.wiki-mermaid-draw { display: flex; justify-content: center; overflow-x: auto; min-height: 4rem; }
+.wiki-mermaid-draw svg { max-width: 100%; height: auto; }
+.wiki-mermaid-src { display: none; margin: 0; font-size: 0.8rem; white-space: pre-wrap; }
+.wiki-mermaid-draw.is-failed .wiki-mermaid-src { display: block; }
+.wiki-mermaid figcaption { text-align: center; }
+/* Sankey nodes and links come in Mermaid's own palette, which ignores the theme: ink nodes, gray links instead. */
+.wiki-mermaid-draw svg[aria-roledescription='sankey'] .node rect { fill: var(--hl-ink); }
+.wiki-mermaid-draw svg[aria-roledescription='sankey'] .link { mix-blend-mode: normal !important; }
+.wiki-mermaid-draw svg[aria-roledescription='sankey'] .link path { stroke: var(--hl-pre); stroke-opacity: 0.35; }
+.wiki-mermaid-draw svg[aria-roledescription='sankey'] text { fill: var(--hl-text); }
+
+/* Pictures: a captioned figure, or a gallery of several side by side (two across on a phone). */
+.wiki-figures { margin: 1.25rem 0 1.5rem; }
+.wiki-figure { margin: 0; }
+.wiki-figure img { display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.wiki-figure figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.4rem; line-height: 1.4; }
+.wiki-gallery { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0.6rem; }
+.wiki-gallery .wiki-figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media (max-width: 40rem) { .wiki-gallery { grid-template-columns: repeat(2, 1fr); } }

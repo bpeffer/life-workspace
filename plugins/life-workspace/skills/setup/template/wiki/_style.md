@@ -95,6 +95,41 @@ Follow the voice in `USER.md`. Specifically:
 - Link other wiki pages with relative Markdown links to the file: `[Packing List](../travel/packing-list.md)`. They work on GitHub and on the site. No wikilinks (`[[...]]`).
 - Link records and anything external by full URL. A page that owns a matter (a property, a trip, a vehicle) links that matter's records folder near the top, and its key records inline. Never copy a record into the wiki.
 
+## Visuals
+
+A page should be pleasant to read and quick to scan. Reach for a visual when it shows something faster than a sentence can: a shape over time, a comparison, a sequence, how things connect, what a place looks like. Every visual is drawn from plain text in the page (or a CSV beside it), so it stays editable, reads fine on GitHub, and needs no design tool. [Visual components](./reference/visual-components.md) shows each one live with the text that makes it.
+
+### Guidelines
+
+- **Lead with the picture when the picture is the answer.** A life, a purchase, a project: open with its timeline or tiles, then the prose. When the answer is a sentence, open with the sentence.
+- **One point per visual.** Give it a caption that says what it shows and for when (`Home and work since 2015`), not a label like "Chart".
+- **Phone first.** Every component fits a phone without sideways scrolling. Prefer a vertical timeline to a wide one, a few bars to a dense chart, and check a diagram reads at phone width (top-to-bottom flowcharts, short labels).
+- **Color carries meaning, so use little of it.** Scope colors belong to their scopes; orange means over or overdue; categories keep their muted colors. Everything else is ink and gray: what's current or key in ink, what's past in gray.
+- **Say what you don't know.** Write approximate dates as approximate (`~2009`) and they're drawn that way; leave a gap rather than invent a date. Estimates say whose they are.
+- **Visuals summarize; pages own the facts.** A timeline on a hub page links each item to the page that owns it. When a fact changes, change its home first, then the visual.
+- **Every visual earns its place.** It helps someone find or understand something. When a sentence or a few tiles say it as well, use those; pictures are of the real thing (the house, the trip, the people).
+
+### Choosing one
+
+| To show | Use |
+|---|---|
+| The two to six numbers that matter most | Tiles (`"tiles"`) |
+| Progress against a budget or goal | Bars (`"bars"`, `"bars large"`) |
+| Amounts by month or period | Columns (`"columns"`) |
+| Values changing over time, one or more series | Line (`"line"`) |
+| Ours against a benchmark | Pairs (`"pairs"`) |
+| Parts of a whole | Donut (`"donut"`) |
+| Deadlines and steps of something in progress | Timeline (`"timeline"`) |
+| A life, a history, a relationship: what happened, in order | Story timeline (`"timeline story"`) |
+| Periods that overlap: jobs, homes, school, projects | Spans (`"spans"`) |
+| A process, a decision, how parts connect | Flowchart (`mermaid`) |
+| Ideas around one topic | Mind map (`mermaid`) |
+| Where money or time flows | Sankey (`mermaid`) |
+| A plan with dependencies | Gantt (`mermaid`) |
+| Options on two axes (effort and value, cost and fit) | Quadrant chart (`mermaid`) |
+| What something looks like | A picture, or a gallery |
+| Rows that share fields | A table, or a CSV embed past about eight rows |
+
 ## Embeds
 
 Use image syntax pointing at a file; the site renders it. On GitHub it shows as a plain link.
@@ -105,11 +140,21 @@ Use image syntax pointing at a file; the site renders it. On GitHub it shows as 
 | `![](../reference/other-page.md)` | That page's content, inline |
 | `![Caption](./files/report.pdf)` | Inline PDF viewer with an open link |
 | `![Caption](./views/tool.html "700")` | Live HTML view, sandboxed; the number is its height in pixels |
-| `![Alt text](./images/photo.jpg)` | Image |
+| `![Alt text](./images/photo.jpg "Caption")` | A picture; with a title, a captioned figure (Pictures, below) |
+| `![Project](./ "pages Status, Focus; where Status is Active; by Last reviewed")` | A table of the pages in a folder, one row each, built from the pages themselves (below) |
 
 - CSV: first row is the header. Keep it clean (one value per cell, no merged headers).
 - HTML views must be self-contained single files: inline CSS and JS, no external requests, no secrets. They can't save data.
 - Keep files small (under a few MB). Large files, Office files and records stay in their folder and get linked.
+
+### Index tables built from pages
+
+A folder's `index.md` can list its pages with a `pages` embed instead of a hand-kept table, so each fact lives only on its own page. The target is the folder (`./`); the caption heads the first column, which links each page by its title. After `pages` come the columns, then optional clauses separated by semicolons:
+
+- `where Status is Active` keeps pages whose fact starts with that value (`is Deferred, Archived` for several, `is not` to exclude).
+- `by Last reviewed` sorts by a column, newest first when it holds dates. Without it, rows sort by title.
+
+A page states a fact as a bullet, `- **Status:** Active`, or as a row of a two-column table, `| Status | Active |`; the first one on the page wins. `When` falls back to the page's `date` and `endDate`. A page that lacks a fact shows a blank cell, and one whose fact doesn't match a `where` drops out of that table, so keep the wording at the start of a fact exact. Files whose names start with `_` are left out.
 
 ### Charts
 
@@ -124,8 +169,37 @@ A CSV embed with a chart name as its title is drawn as a chart when the site bui
 | `![Household · vs similar households](./data/pairs.csv "pairs")` | Two bars per row, ours in the scope's color and a comparison muted | `label`, then two value columns whose header names become the legend; optional `note`. `"pairs count"` for counts |
 | `![](./data/stats.csv "tiles")` | Stat tiles, two across on a phone | `label`, `value` (shown as written), optional `note`, `state` (`over`, `muted`, `wide`) |
 | `![Move · key dates](./data/timeline.csv "timeline")` | Dated events in order with a Today line that follows the reader's date. The first item from today on that isn't done is marked next, an earlier one that isn't done shows as overdue, and done items before today except the last two fold into "N earlier" | `date` (`YYYY-MM-DD`), `label`; optional `note`, `state` (`done`), `when` (shown instead of the date, `~Jan 15`) |
+| `![Life so far](./data/life.csv "timeline story")` | A story: everything in order with nothing folded, era headings where `group` changes, ranges, links to pages, small pictures, and a Today mark before anything still to come | `date` (`1990`, `~2009`, `2023-10` or `2026-05-28`; the precision you write is the precision shown, and `~` shows as "c."), `label`; optional `end` (same forms, or `now`), `when` (shown instead of the dates, "Early childhood"), `note`, `group`, `link` (a relative page link, anchors allowed), `image`, `state` (`key` for turning points) |
+| `![Home and work since 2015](./data/spans.csv "spans")` | Periods on lanes across the years, with year ticks and a Today line. Finished periods are gray, ones still going are ink; an approximate start or end fades | `lane`, `label`, `start`; optional `end` (blank or `now` means still going), `color` (a scope name for a person's own lane, or `muted`), `note` (shown on hover) |
+| `![Household · electricity · 2026](./data/power.csv "line")` | One to four series over time; series differ by shade and dash, and the legend gives each one's latest value | the first column is the x label as you want it shown; every other column is a series named by its header. Plain numbers; `"line money"` for dollars |
 
 Color carries meaning: scope colors belong to their scopes only, orange means over and nothing else, and categories use their own muted colors (matched by label when `color` is left out).
+
+Any chart can be written inline instead of in a CSV file: a fenced code block whose language is `chart`, followed by the chart's name and flags and an optional `title="…"` (the caption), holding the CSV. Use it for small data that belongs to the page; keep a CSV file for data a script writes or that's long.
+
+````markdown
+```chart timeline story title="Life so far"
+date,label,group,link
+1990-04-02,Born,Growing up,./childhood.md
+```
+````
+
+### Diagrams
+
+A fenced code block in `mermaid` is drawn as a diagram in the site's colors, light and dark (GitHub draws it too). [Mermaid's documentation](https://mermaid.js.org/intro/) covers the syntax. The useful ones here: `flowchart` (processes, decisions, how parts connect), `mindmap`, `sankey-beta` (money or time flowing between buckets), `gantt` (a plan with dependencies), `quadrantChart` (options on two axes), `sequenceDiagram` (who does what in what order), `stateDiagram-v2` and `journey`. Add `title="…"` after `mermaid` for a caption.
+
+- Prefer `flowchart TD` (top to bottom) so it fits a phone, keep labels to a few words, and keep a diagram under about 15 boxes; split a bigger one.
+- Numbers go in the site's charts, which follow the color rules and print cleanly; diagrams are for structure and flow.
+- The site colors diagrams to match the charts, so the diagram text holds only boxes, links and labels.
+
+### Pictures
+
+Pictures live beside the page in an `images/` folder (photos resized to about 1600 px on the long side, under 1 MB each; originals stay in the records folder or your photo library).
+
+- `![What it shows](./images/porch.jpg "Caption under the picture")`: an image alone in its paragraph with a title becomes a figure with that caption.
+- Several images alone in one paragraph, one per line, become a gallery: up to three across, two on a phone, each with its own caption.
+- The alt text says what's in the picture for someone who can't see it; the caption says why it's there.
+- Generated images (room concepts, illustrations) say so in the caption.
 
 ## Callouts
 

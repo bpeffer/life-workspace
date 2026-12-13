@@ -41,7 +41,13 @@ When the person says "add to my notebook ..." or dictates something to keep:
 
 ## Embeds and charts
 
-Image syntax pointing at a file renders it inline (details in `_style.md`): `![Caption](./data/x.csv)` gives a sortable table, `![](../section/page.md)` pulls in another page, `![Caption](./files/x.pdf)` a PDF viewer, `![Caption](./views/x.html "640")` a sandboxed HTML view. A CSV embed titled `"bars"`, `"bars large"`, `"columns"`, `"donut"`, `"pairs"`, `"tiles"` or `"timeline"` is drawn as a chart at build time; the columns each reads are in `_style.md` › Charts.
+Image syntax pointing at a file renders it inline (details in `_style.md`): `![Caption](./data/x.csv)` gives a sortable table, `![](../section/page.md)` pulls in another page, `![Caption](./files/x.pdf)` a PDF viewer, `![Caption](./views/x.html "640")` a sandboxed HTML view. A CSV embed titled `"bars"`, `"bars large"`, `"columns"`, `"donut"`, `"pairs"`, `"tiles"`, `"timeline"`, `"timeline story"` (a life or history, nothing folded), `"spans"` (overlapping periods on lanes) or `"line"` is drawn as a chart at build time; the columns each reads are in `_style.md` › Charts. The same charts can sit inline in a fenced ```` ```chart <name> title="…" ```` block holding the CSV.
+
+- A ```` ```mermaid ```` block is drawn as a diagram (flowchart, mind map, sankey, gantt, quadrant chart and more) in the site's colors.
+- An image alone in its paragraph with a title (`![Alt](./images/x.jpg "Caption")`) becomes a captioned figure; several images alone in one paragraph become a gallery.
+- `![Project](./ "pages Status, Focus; where Status is Active")` builds a table of a folder's pages from facts on each page, so an index never keeps a second copy.
+
+When to use which visual is in `_style.md` › Visuals; `wiki/reference/visual-components.md` shows each one live with its source.
 
 Pages marked `generated:` in front matter are written by a script. Never hand-edit them; change the script.
 
@@ -52,7 +58,7 @@ Pages marked `generated:` in front matter are written by a script. Never hand-ed
 
 ## Folders that work like databases
 
-Projects and any collections (recipes, trips, reading lists) have an `index.md` with a table of every entry, plus one page per entry. When you add or change an entry, keep its row in the index table in step. Project pages open with a Status section (status, focus, next step), and `wiki/projects/index.md` mirrors it.
+Projects and any collections (recipes, trips, reading lists) have an `index.md` with a table of every entry, plus one page per entry. An index built with a `pages` embed reads each entry's facts from the entry's own page, so you only change the page; where an index holds a hand-kept table, keep its row in step. Project pages open with a Status section (status, focus, next step), and `wiki/projects/index.md` mirrors it.
 
 ## Tasks and the Inbox
 

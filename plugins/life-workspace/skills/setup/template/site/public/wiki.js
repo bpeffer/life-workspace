@@ -95,3 +95,66 @@ document.querySelectorAll('.sl-markdown-content table').forEach((table) => {
 		if (!placed) list.append(mark('hl-tl-today', todayText));
 	});
 })();
+
+// Diagrams (```mermaid blocks, drawn by remark-wiki-embeds.mjs as .wiki-mermaid-draw with the source in data-mermaid).
+// Mermaid is large, so it's loaded only on pages that have a diagram, from public/vendor/ (scripts/copy-vendor.mjs).
+// Colors come from the site's own chart variables (wiki.css), so diagrams match the charts and redraw when the reader
+// switches between light and dark.
+(() => {
+	const boxes = [...document.querySelectorAll('.wiki-mermaid-draw[data-mermaid]')];
+	if (!boxes.length) return;
+	const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+	const vars = () => {
+		const text = css('--hl-text'), card = css('--hl-card'), line = css('--hl-muted'), track = css('--hl-track');
+		const bg = css('--sl-color-bg') || card;
+		const v = {
+			darkMode: document.documentElement.dataset.theme !== 'light',
+			background: bg, fontFamily: getComputedStyle(document.body).fontFamily, fontSize: '15px',
+			primaryColor: card, primaryTextColor: text, primaryBorderColor: line, lineColor: line, textColor: text,
+			secondaryColor: track, secondaryTextColor: text, secondaryBorderColor: line,
+			tertiaryColor: bg, tertiaryTextColor: text, tertiaryBorderColor: track,
+			mainBkg: card, nodeBorder: line, clusterBkg: bg, clusterBorder: track, titleColor: text,
+			edgeLabelBackground: bg, noteBkgColor: track, noteTextColor: text, noteBorderColor: line,
+			actorBkg: card, actorBorder: line, actorTextColor: text, signalColor: text, signalTextColor: text, labelTextColor: text,
+			sectionBkgColor: card, altSectionBkgColor: bg, taskBkgColor: css('--hl-pre'), taskTextColor: text, taskTextDarkColor: text,
+			activeTaskBkgColor: css('--hl-ink'), activeTaskBorderColor: css('--hl-ink'), doneTaskBkgColor: track, doneTaskBorderColor: line, critBkgColor: css('--hl-over'), critBorderColor: css('--hl-over'), todayLineColor: css('--hl-mark'), taskBorderColor: line,
+			gridColor: track, pieStrokeColor: bg, pieOuterStrokeColor: bg, pieTitleTextColor: text, pieSectionTextColor: bg, pieLegendTextColor: text,
+			quadrant1Fill: card, quadrant2Fill: bg, quadrant3Fill: card, quadrant4Fill: bg, quadrantPointFill: text,
+		};
+		// Mind maps, timelines and journeys color their branches from cScale, and pies from pie1…: keep them ink and gray,
+		// since blue, teal and purple belong to the chart scopes and orange means over.
+		for (let i = 0; i < 12; i++) {
+			v[`cScale${i}`] = i % 2 ? css('--hl-pre2') : css('--hl-pre');
+			v[`cScaleLabel${i}`] = i % 2 ? css('--hl-card') : text;
+			v[`cScalePeer${i}`] = line;
+			v[`pie${i + 1}`] = [css('--hl-ink'), css('--hl-pre'), css('--hl-pre2'), track][i % 4];
+		}
+		return v;
+	};
+	let lib;
+	const load = () => lib || (lib = new Promise((ok, fail) => {
+		const s = document.createElement('script');
+		s.src = '/vendor/mermaid.min.js';
+		s.onload = () => ok(window.mermaid);
+		s.onerror = fail;
+		document.head.append(s);
+	}));
+	let n = 0;
+	const draw = async () => {
+		let mermaid;
+		try { mermaid = await load(); } catch { boxes.forEach((b) => b.classList.add('is-failed')); return; }
+		mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', themeVariables: vars(), flowchart: { curve: 'basis', htmlLabels: true }, mindmap: { padding: 12 } });
+		for (const box of boxes) {
+			try {
+				const { svg } = await mermaid.render(`wiki-mermaid-${++n}`, box.dataset.mermaid);
+				box.innerHTML = svg;
+				box.classList.add('is-ready');
+			} catch (e) {
+				box.classList.add('is-failed');
+				box.title = String(e?.message || e);
+			}
+		}
+	};
+	draw();
+	new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();

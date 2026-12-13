@@ -3,8 +3,8 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "node scripts/sync-files.mjs && astro dev",
-    "build": "node scripts/sync-files.mjs && node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\" && astro build",
+    "dev": "node scripts/sync-files.mjs && node scripts/copy-vendor.mjs && astro dev",
+    "build": "node scripts/sync-files.mjs && node scripts/copy-vendor.mjs && node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\" && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "node -e \"require('fs').rmSync('node_modules/.astro',{recursive:true,force:true})\" && astro sync"
@@ -16,6 +16,7 @@
     "mdast-util-from-markdown": "^2.1.0",
     "mdast-util-frontmatter": "^2.0.1",
     "mdast-util-gfm": "^3.1.0",
+    "mermaid": "^11.17.2",
     "micromark-extension-frontmatter": "^2.0.0",
     "micromark-extension-gfm": "^3.0.0",
     "sharp": "^0.35.3",

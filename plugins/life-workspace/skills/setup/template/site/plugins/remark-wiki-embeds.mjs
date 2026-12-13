@@ -6,6 +6,10 @@
 //   ![Caption](./files/report.pdf)       -> inline PDF viewer + open link
 //   ![Caption](./views/tool.html "700")  -> sandboxed live HTML view (optional height in px)
 //   ![Caption](./data/x.csv "bars")      -> a chart drawn at build time (bars, columns, donut, tiles; see wiki-charts.mjs)
+//   ![Name](./ "pages Status, Focus")     -> a table of the pages in a folder, built from each page's facts (wiki-pages-table.mjs)
+//   ```chart timeline story title="…"     -> any chart, with its CSV written inline in the fenced block
+//   ```mermaid                            -> a diagram (flowchart, mind map, sequence, gantt…), drawn in the browser by public/wiki.js
+//   ![Alt](./images/a.jpg "Caption")      -> a figure with a caption; several images alone in one paragraph -> a gallery
 //
 // It also rewrites relative links: page links (./other.md) become site URLs, and links or images
 // pointing at other files become /files/... URLs (scripts/sync-files.mjs copies them there).
@@ -19,6 +23,7 @@ import { frontmatter } from 'micromark-extension-frontmatter';
 import { frontmatterFromMarkdown } from 'mdast-util-frontmatter';
 import { WIKI_ROOT, FILES_URL } from './wiki-paths.mjs';
 import { CHARTS, renderChart } from './wiki-charts.mjs';
+import { isPagesTable, pagesTableMarkdown } from './wiki-pages-table.mjs';
 
 const EMBED_EXT = new Set(['.csv', '.md', '.pdf', '.html', '.htm']);
 
@@ -101,6 +106,13 @@ function htmlViewHtml(abs, caption, title) {
 </figure>`;
 }
 
+function parseMarkdown(text) {
+	return fromMarkdown(text, {
+		extensions: [gfm(), frontmatter(['yaml'])],
+		mdastExtensions: [gfmFromMarkdown(), frontmatterFromMarkdown(['yaml'])],
+	});
+}
+
 function includeMarkdown(abs, depth) {
 	const tree = fromMarkdown(fs.readFileSync(abs, 'utf8'), {
 		extensions: [gfm(), frontmatter(['yaml'])],
@@ -115,20 +127,74 @@ function missing(rel) {
 	return { type: 'html', value: `<p class="wiki-missing">Missing embed: <code>${escapeHtml(rel)}</code></p>` };
 }
 
+// Lets a chart link a row to a page or show a picture, resolving relative paths the way links on the page are.
+function chartContext(baseDir) {
+	const resolve = (url) => {
+		if (!isRelative(url)) return url;
+		const [rel, rest] = splitUrl(url);
+		const abs = path.resolve(baseDir, rel);
+		if (/\.mdx?$/i.test(rel)) return slugFor(abs) + rest;
+		return fs.existsSync(abs) ? fileUrl(abs) + rest : url;
+	};
+	return { link: resolve, file: resolve };
+}
+
+// Fenced-block options: ```chart spans title="Work and home" -> { words: ['spans'], title: 'Work and home' }
+function parseMeta(meta) {
+	const title = (String(meta || '').match(/\btitle=(?:"([^"]*)"|'([^']*)')/) || []);
+	const words = String(meta || '').replace(/\btitle=(?:"[^"]*"|'[^']*')/, '').trim().split(/\s+/).filter(Boolean);
+	return { words, title: title[1] ?? title[2] ?? '' };
+}
+
+function mermaidHtml(code, caption) {
+	return `<figure class="wiki-embed wiki-mermaid not-content">
+<div class="wiki-mermaid-draw" data-mermaid="${escapeHtml(code)}" role="img" aria-label="${escapeHtml(caption || 'Diagram')}"><pre class="wiki-mermaid-src">${escapeHtml(code)}</pre></div>
+${caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''}
+</figure>`;
+}
+
+function figureHtml(images) {
+	const one = (img) => `<figure class="wiki-figure"><img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.alt || '')}" loading="lazy">${img.title ? `<figcaption>${escapeHtml(img.title)}</figcaption>` : ''}</figure>`;
+	if (images.length === 1) return `<div class="wiki-figures not-content">${one(images[0])}</div>`;
+	return `<div class="wiki-figures wiki-gallery not-content" style="--cols:${Math.min(images.length, 3)}">${images.map(one).join('')}</div>`;
+}
+
 function transform(tree, baseDir, depth = 0) {
+	// 0. Fenced blocks: ```chart <kind> [flags] [title="…"]``` holds a chart's CSV inline; ```mermaid``` is a diagram.
+	visit(tree, 'code', (node, index, parent) => {
+		const lang = String(node.lang || '').toLowerCase();
+		if (!parent || (lang !== 'chart' && lang !== 'mermaid')) return;
+		const { words, title } = parseMeta(node.meta);
+		let html;
+		if (lang === 'mermaid') html = mermaidHtml(node.value, title);
+		else if (CHARTS.has(String(words[0] || '').toLowerCase()))
+			html = renderChart(parseCsv(node.value), title, words.join(' '), chartContext(baseDir)) || '';
+		else html = `<p class="wiki-missing">Unknown chart: <code>${escapeHtml(words[0] || '(none)')}</code></p>`;
+		parent.children.splice(index, 1, { type: 'html', value: html });
+		return [SKIP, index + 1];
+	});
+
 	// 1. Block embeds: a paragraph holding only an image whose target is an embeddable file.
 	visit(tree, 'paragraph', (node, index, parent) => {
 		const kids = node.children.filter((c) => !(c.type === 'text' && c.value.trim() === ''));
 		if (kids.length !== 1 || kids[0].type !== 'image' || !isRelative(kids[0].url)) return;
 		const img = kids[0];
 		const [rel] = splitUrl(img.url);
+		if (isPagesTable(img.title)) {
+			const dir = path.resolve(baseDir, rel);
+			const replacement = fs.existsSync(dir) && fs.statSync(dir).isDirectory()
+				? parseMarkdown(pagesTableMarkdown(dir, baseDir, img.alt, img.title)).children
+				: [missing(rel)];
+			parent.children.splice(index, 1, ...replacement);
+			return [SKIP, index + replacement.length];
+		}
 		const ext = path.extname(rel).toLowerCase();
 		if (!EMBED_EXT.has(ext)) return;
 		const abs = path.resolve(baseDir, rel);
 		let replacement;
 		if (!fs.existsSync(abs)) replacement = [missing(rel)];
 		else if (ext === '.csv' && CHARTS.has(String(img.title || '').trim().split(/\s+/)[0].toLowerCase()))
-			replacement = [{ type: 'html', value: renderChart(parseCsv(fs.readFileSync(abs, 'utf8')), img.alt, img.title) }];
+			replacement = [{ type: 'html', value: renderChart(parseCsv(fs.readFileSync(abs, 'utf8')), img.alt, img.title, chartContext(baseDir)) }];
 		else if (ext === '.csv') replacement = [{ type: 'html', value: csvHtml(abs, img.alt) }];
 		else if (ext === '.pdf') replacement = [{ type: 'html', value: pdfHtml(abs, img.alt) }];
 		else if (ext === '.md') {
@@ -150,6 +216,16 @@ function transform(tree, baseDir, depth = 0) {
 		const abs = path.resolve(baseDir, rel);
 		if (/\.mdx?$/i.test(rel)) node.url = slugFor(abs) + rest;
 		else if (fs.existsSync(abs) && fs.statSync(abs).isFile()) node.url = fileUrl(abs) + rest;
+	});
+
+	// 3. Pictures: a paragraph holding only images becomes a figure (the image's title is its caption), or a gallery
+	// when there are several. An image inside a sentence, or a lone image with no caption, stays as it is.
+	visit(tree, 'paragraph', (node, index, parent) => {
+		const kids = node.children.filter((c) => !(c.type === 'text' && c.value.trim() === '') && c.type !== 'break');
+		if (!kids.length || !kids.every((c) => c.type === 'image')) return;
+		if (kids.length === 1 && !kids[0].title) return;
+		parent.children.splice(index, 1, { type: 'html', value: figureHtml(kids) });
+		return [SKIP, index + 1];
 	});
 }
 
