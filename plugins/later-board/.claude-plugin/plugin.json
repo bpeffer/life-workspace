@@ -1,0 +1,12 @@
+{
+  "name": "later-board",
+  "version": "0.1.0",
+  "description": "Collects links you save on the go and sorts them each week into themed cards you mark Pursue, Someday or Drop. An add-on for a life workspace built with the life-workspace plugin.",
+  "author": {
+    "name": "bpeffer"
+  },
+  "homepage": "https://github.com/bpeffer/life-workspace",
+  "repository": "https://github.com/bpeffer/life-workspace",
+  "license": "MIT",
+  "keywords": ["life-workspace", "add-on"]
+}

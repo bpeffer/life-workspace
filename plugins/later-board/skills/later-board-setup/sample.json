@@ -1,0 +1,17 @@
+{
+  "_about": "Answers for the fictional household in scripts/sample-workspace.py. Placeholders the workspace already fills (NAME, TODAY) come from there.",
+  "values": {
+    "SECTION": "reference",
+    "VIEW": "wiki",
+    "SORT_DAY": "Saturday",
+    "STALE_DAYS_NUMBER": "60",
+    "STALE_DAYS": "- A card still undecided after 60 days moves to Someday.",
+    "CAPTURE_METHODS": "\"shortcut\", \"tasks-inbox\", \"paste\"",
+    "INBOX_PATH": "~/Library/Mobile Documents/iCloud~is~workflow~my~workflows/Documents/Later/inbox.txt",
+    "EMAIL_LABEL": "",
+    "CARD_SECTIONS": "- **Home:** the apartment, furniture, fixes.\n- **Tools:** apps, gadgets, ways of doing things.\n- **Money:** saving, spending, plans.\n- **Hobbies:** running, photography, games.\n- **Life:** everything else.",
+    "ROUTES": "- Recipes: [Recipes](../food/recipes/index.md), as an idea to try.\n- Trips and places: the trip's page under [Trips](../travel/trips/index.md).",
+    "PAID_STANCE": "- Mention the price, and say when a free option does the same job."
+  },
+  "opt_ins": []
+}

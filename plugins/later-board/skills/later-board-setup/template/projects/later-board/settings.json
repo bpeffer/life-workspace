@@ -1,0 +1,13 @@
+{
+  "addon": "later-board",
+  "section": "{{SECTION}}",
+  "view": "{{VIEW}}",
+  "sort_day": "{{SORT_DAY}}",
+  "stale_days": {{STALE_DAYS_NUMBER}},
+  "schedule": null,
+  "capture": {
+    "methods": [{{CAPTURE_METHODS}}],
+    "inbox_path": "{{INBOX_PATH}}",
+    "email_label": "{{EMAIL_LABEL}}"
+  }
+}

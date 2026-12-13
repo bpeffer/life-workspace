@@ -17,6 +17,12 @@
       "description": "Plans each week's meals around your calendar, pantry, season and budget, builds the shopping list, and can fill an online grocery cart. An add-on for a life workspace.",
       "source": "./plugins/meal-planning",
       "category": "productivity"
+    },
+    {
+      "name": "later-board",
+      "description": "Collects links you save on the go and sorts them each week into themed cards you mark Pursue, Someday or Drop. An add-on for a life workspace.",
+      "source": "./plugins/later-board",
+      "category": "productivity"
     }
   ]
 }

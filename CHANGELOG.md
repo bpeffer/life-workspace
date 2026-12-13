@@ -1,5 +1,9 @@
 # Changelog
 
+## later-board 0.1.0
+
+The second add-on. Setup asks how you'll save links (a phone share-sheet shortcut, the Inbox in your task list, an email label, pasting a batch), your card sections, where reference links like recipes and books should go, how to treat paid products, and how long undecided cards wait. Each sort routes every link to a card, a wiki page or the drop list; cards say what you could do and give an honest take; you mark them Pursue, Someday or Drop, and Pursue turns into a task, an agent backlog item or a short answer. Inbox files stay append-only, and the board shows as a wiki page or a Claude artifact. Install with `/plugin install later-board@life-workspace`, then "set up the Later board".
+
 ## meal-planning 0.1.0
 
 The first add-on. Its setup interviews you about who's eating, dietary needs, the week's shape, staples, favorites, budget and how you shop, then installs a rules page, a starter list of dinner formulas, a meal plan page, the week, pantry and history files, and the `meal-planning` skill. Each week it closes out the last one, drafts the next around your calendar, pantry, season and budget, and builds a Need / Check first / Have shopping list. Optional: fill an online grocery cart in your own browser (it stops at the cart), read order emails or receipt photos into the pantry, check your calendar, and take the grocery budget from the household-ledger add-on once it exists. Install with `/plugin install meal-planning@life-workspace`, then "set up meal planning".
