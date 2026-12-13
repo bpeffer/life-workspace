@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+The frame for add-ons: optional systems, each its own plugin in this marketplace, that plug into a workspace. New workspaces get `.agents/standards/addons.md`, which says what every add-on installs (a rules page, settings, a managed skill, a project, a manifest entry in `.agents/addons.json`) and how updates replace a managed skill without touching anyone's own rules. The new `addons` skill lists, adds, updates and removes add-ons, and adds the standard to workspaces built before this version. Setup now mentions add-ons at the end. For authors: `scripts/new-addon.py` starts one from a skeleton, `scripts/sample-workspace.py --addons` installs add-ons into the test workspace, `scripts/check-addon-skeleton.sh` tests the frame, and `docs/writing-an-addon.md` explains it. No add-ons are released yet; meal planning comes first.
+
 ## 0.2.1
 
 A new rule tells agents to share what they learn: when you correct an agent and the lesson would hold for any agent, it goes in `USER.md`, `AGENTS.md` or a skill instead of that agent's private memory. The Safety section is now "Needs your OK first", gathering every ask-first rule in one place. Fact sheet and archive details moved from `AGENTS.md` into the `wiki` skill.

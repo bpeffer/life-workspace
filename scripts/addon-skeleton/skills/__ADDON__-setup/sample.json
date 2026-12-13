@@ -1,0 +1,8 @@
+{
+  "_about": "Answers for the fictional household in scripts/sample-workspace.py. Placeholders the workspace already fills (NAME, TODAY) come from there.",
+  "values": {
+    "SECTION": "home",
+    "VIEW": "wiki"
+  },
+  "opt_ins": []
+}

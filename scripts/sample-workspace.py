@@ -7,18 +7,25 @@ placeholders are left. Build the site afterwards:
 
     scripts/sample-workspace.py /tmp/sample && cd /tmp/sample/site && npm install && npm run build
 
-Usage: scripts/sample-workspace.py <empty or new folder>
+Usage: scripts/sample-workspace.py <empty or new folder> [--addons name,name]
+
+--addons installs those add-ons from plugins/ with their sample.json answers (scripts/addon_install.py), the way
+their setup skills would, so the site build and the agent-file check cover them too.
 """
+import argparse
 import pathlib
 import re
 import shutil
 import sys
 
-if len(sys.argv) != 2:
-    sys.exit(__doc__)
+ap = argparse.ArgumentParser(usage=__doc__)
+ap.add_argument("folder")
+ap.add_argument("--addons", default="")
+args = ap.parse_args()
 here = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(here / "scripts"))
 template = here / "plugins/life-workspace/skills/setup/template"
-out = pathlib.Path(sys.argv[1]).resolve()
+out = pathlib.Path(args.folder).resolve()
 if out.exists() and any(out.iterdir()):
     sys.exit(f"{out} isn't empty")
 shutil.copytree(template, out, dirs_exist_ok=True)
@@ -119,6 +126,13 @@ cfg.write_text(s)
 home = out / "wiki/index.md"
 rows = "".join(f"| [{t}](./{f}/index.md) | {d} |\n" for f, t, d in SECTIONS)
 home.write_text(home.read_text().replace("| [Projects](./projects/index.md)", rows + "| [Projects](./projects/index.md)", 1))
+
+for addon in filter(None, args.addons.split(",")):
+    import addon_install
+    src = here / "plugins" / addon
+    if not (src / "skills" / f"{addon}-setup").is_dir():
+        sys.exit(f"no add-on called {addon} in plugins/")
+    addon_install.install(src, out, VALUES, VALUES["TODAY"])
 
 left = [f"{p.relative_to(out)}: {m}" for p in out.rglob("*") if p.is_file() and p.suffix in (".md", ".mjs")
         for m in re.findall(r"\{\{\w+\}\}|setup:\w+", p.read_text())]

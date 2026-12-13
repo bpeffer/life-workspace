@@ -88,6 +88,8 @@ Close with three things to try now, done together if they have time:
 
 Then tell them how to keep it healthy: capture freely, let agents file, ask for a wrap-up at the end of real work (the `wrap-up` skill), and glance at the dashboard weekly.
 
+Last, mention add-ons in a sentence or two: optional systems (such as a meal planner) that plug into the workspace, each with its own short setup. Say "what add-ons are there?" any time; the `addons` skill lists them. Install none now unless they ask.
+
 ## Rules for this skill
 
 - Never put real account numbers, ID numbers, passwords or keys in any file, even when they offer them during the interview. Say why.

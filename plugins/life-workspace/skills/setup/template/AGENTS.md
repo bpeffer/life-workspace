@@ -66,6 +66,8 @@ Skills are plain files in `.claude/skills/<name>/SKILL.md`. Claude Code loads th
 
 The upkeep skills (`wiki`, `filing`, `wrap-up`, `handoff`) come from the life-workspace plugin, which Claude Code loads. Other agents do that work by following this file and `wiki/_style.md`.
 
+Skills marked as managed by an add-on hold only its method; change how they work through the add-on's rules page and settings (`.agents/standards/addons.md`).
+
 | Skill | Use it for |
 |---|---|
 | `orientation` | The pointer to these rules for agents that load skills from claude.ai (Claude chat, Cowork) |

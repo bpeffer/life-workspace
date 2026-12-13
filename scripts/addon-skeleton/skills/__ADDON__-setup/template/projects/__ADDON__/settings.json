@@ -1,0 +1,7 @@
+{
+  "addon": "__ADDON__",
+  "section": "{{SECTION}}",
+  "view": "{{VIEW}}",
+  "schedule": null,
+  "integrations": {}
+}
